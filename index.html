@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="description" content="UG Boot — buy cert, install without PC, Loopback VPN. By UG 404.">
+<title>UG BOOT — UG 404</title>
+<style>
+:root{color-scheme:dark;--bg:#050506;--line:rgba(255,255,255,.09);--muted:#92929c;--text:#f7f7fa;--red:#ff2d55;--radius:23px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse 75% 34% at 50% -7%,rgba(255,45,85,.19),transparent 70%),radial-gradient(ellipse 45% 30% at 100% 55%,rgba(255,45,85,.055),transparent 75%),#050506;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.shell{width:min(100% - 34px,720px);margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 0 max(28px,env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em}
+.brand-mark{width:27px;height:27px;border:1.5px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:10px;box-shadow:0 0 18px rgba(255,45,85,.23),inset 0 0 10px rgba(255,45,85,.12)}
+.live{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);border-radius:99px;color:#bcbcc5;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.025)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 9px var(--red)}
+.hero{text-align:center;padding:12px 0 30px}
+.logo-ring{position:relative;width:88px;height:88px;margin:0 auto 22px;border:1px solid rgba(255,45,85,.85);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 18px rgba(255,45,85,.23),0 0 58px rgba(255,45,85,.13),inset 0 0 25px rgba(255,45,85,.10)}
+.logo-ring:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,45,85,.25);border-radius:50%}
+.logo-ring:after{content:"";position:absolute;width:42px;height:3px;background:var(--red);border-radius:9px;transform:rotate(-48deg);box-shadow:0 0 13px var(--red)}
+.logo-ug{font-size:25px;font-weight:900;letter-spacing:-.09em}
+h1{margin:0;font-size:clamp(43px,12vw,68px);line-height:.95;font-weight:900;letter-spacing:.12em;text-indent:.12em}
+.subtitle{margin:14px 0 0;color:#9999a3;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.hero-line{width:42px;height:2px;margin:22px auto 0;background:var(--red);border-radius:5px;box-shadow:0 0 15px var(--red)}
+.card{padding:21px;margin:0 0 15px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 18px 55px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.eyebrow{margin:0 0 7px;color:var(--red);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+h2{margin:0;font-size:20px;letter-spacing:-.035em}
+.desc{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.55}
+.buy{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:18px;border:1px solid rgba(255,45,85,.6);border-radius:17px;color:#fff;background:linear-gradient(180deg,#ff2d55,#d60f3d);box-shadow:0 14px 38px rgba(255,45,85,.35),inset 0 1px rgba(255,255,255,.25);font-size:18px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.buy:active{transform:scale(.98)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.plan{padding:14px;border:1px solid var(--line);border-radius:15px;background:rgba(0,0,0,.22);text-align:center}
+.plan b{display:block;font-size:13px}
+.plan span{display:block;margin-top:5px;color:var(--red);font-size:17px;font-weight:900}
+.plan small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.45}
+.cmd{margin-top:16px;padding:15px;border:1px solid rgba(255,45,85,.28);border-radius:15px;background:rgba(0,0,0,.4);color:#ff8fa8;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.6;word-break:break-all;user-select:all}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:12px;border:1px solid rgba(255,45,85,.45);border-radius:14px;color:#fff;background:rgba(255,45,85,.14);font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.btn:active{transform:scale(.98)}
+.btn.done{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5)}
+.steps{margin:16px 0 0;padding:0;list-style:none;counter-reset:step}
+.steps li{position:relative;padding:11px 0 11px 42px;border-top:1px solid var(--line);color:#b4b4bd;font-size:12px;line-height:1.55}
+.steps li:first-child{border-top:0}
+.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:9px;width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(255,45,85,.35);border-radius:9px;color:var(--red);background:rgba(255,45,85,.09);font-size:11px;font-weight:900}
+.steps strong{color:#fff}
+footer{padding:25px 0 0;text-align:center;color:#696973;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+footer strong{color:#bdbdc6}
+.toast{position:fixed;z-index:20;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;padding:11px 15px;border:1px solid rgba(255,45,85,.3);border-radius:99px;color:#fff;background:#19191e;font-size:11px;transition:.22s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.terms{border-color:rgba(255,45,85,.45)}
+.terms h3{margin:18px 0 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:20px;padding:16px;border:1px solid rgba(255,45,85,.4);border-radius:15px;background:rgba(255,45,85,.08);cursor:pointer;font-size:13px;line-height:1.55}
+.agree input{width:22px;height:22px;flex:0 0 auto;margin:1px 0 0;accent-color:var(--red)}
+.gated.disabled,button.gated:disabled{opacity:.35;filter:grayscale(.6);pointer-events:none;box-shadow:none}
+.gate-note{margin:10px 0 0;color:#ff8fa8;font-size:11px;text-align:center}
+@media(min-width:600px){.shell{padding-top:35px}.topbar{margin-bottom:55px}.card{padding:25px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">UG</span><span>UG SYSTEMS</span></div>
+    <div class="live"><span class="live-dot"></span> Boot interface</div>
+  </header>
+  <section class="hero">
+    <div class="logo-ring" aria-hidden="true"><span class="logo-ug">UG</span></div>
+    <h1>UG BOOT</h1>
+    <p class="subtitle">Install without PC · iOS 27+</p>
+    <div class="hero-line"></div>
+  </section>
+
+
+  <section class="card terms" id="terms">
+    <p class="eyebrow">⚖️ First · Terms &amp; Policy</p>
+    <h2>Agree before you continue</h2>
+    <p class="desc"><strong style="color:#fff">We do not pirate apps. We do not support illegal apps.</strong> Use UG Boot only with apps <strong style="color:#fff">you made yourself</strong>, or copyrighted / licensed apps <strong style="color:#fff">you own the rights to use</strong>.</p>
+    <p class="desc">You are fully responsible legally for what you install and how you use it. <strong style="color:#fff">We are not at fault legally for any misuse</strong> by users.</p>
+    <h3>🍎 How your Apple ID is used</h3>
+    <p class="desc">Your Apple ID is used <strong style="color:#fff">only to sign apps with Apple</strong>. It goes to <strong style="color:#fff">Apple, not to us</strong> — we do not collect or store your Apple ID password. <strong style="color:#fff">Use a spare Apple ID</strong> (recommended), not your main one.</p>
+    <h3>📱 Free apps &amp; your data</h3>
+    <p class="desc">a-Shell, WireGuard and SideStore are free third-party apps. They <strong style="color:#fff">may collect diagnostics / usage data</strong> under their own privacy policies — check their <strong style="color:#fff">App Store privacy labels</strong> before installing. We do not control those apps or their data collection.</p>
+    <label class="agree" for="agree-box">
+      <input type="checkbox" id="agree-box">
+      <span><strong>I agree to these Terms.</strong> I will use only my own or licensed apps, I am responsible legally for my use, and I understand the Apple ID and free-apps data notes above.</span>
+    </label>
+    <p class="gate-note" id="gate-note">☝️ Check the box to unlock Buy Cert, VPN download &amp; command copy.</p>
+  </section>
+
+  <section class="card">
+    <p class="eyebrow">Apple Developer Certificates</p>
+    <h2>Get your cert</h2>
+    <p class="desc">Sign apps with your own certificate.</p>
+    <a class="buy gated disabled" data-gated href="https://ugsign.pages.dev" aria-disabled="true" tabindex="-1">🛒 Buy Cert</a>
+  </section>
+
+  <section class="card">
+    <p class="eyebrow">Very easy · iOS 27+</p>
+    <h2>Easy steps</h2>
+    <ol class="steps">
+      <li><strong>Download a-Shell</strong> from the App Store.
+        <a class="btn" href="https://apps.apple.com/app/a-shell/id1473805438">⬇️ Get a-Shell</a>
+      </li>
+      <li><strong>Download WireGuard</strong>, then download <strong>Loopback.conf</strong>. Open WireGuard → <strong>+</strong> → <strong>Create from file</strong> → pick the file → turn <strong>Loopback ON</strong>.
+        <a class="btn" href="https://apps.apple.com/app/wireguard/id1441195209">⬇️ Get WireGuard</a>
+        <a class="btn gated disabled" data-gated href="Loopback.conf" download aria-disabled="true" tabindex="-1">⬇️ Download Loopback.conf</a>
+      </li>
+      <li><strong>Copy this command</strong>, open <strong>a-Shell</strong>, paste it, press <strong>Return</strong>.
+        <div class="cmd" id="cmd">curl -fsSL https://raw.githubusercontent.com/UG404x/UG-Boot/main/ashell/install.sh | sh</div>
+        <button class="btn gated" id="copy-btn" type="button" disabled>📋 Copy command</button>
+      </li>
+      <li><strong>Pair + install.</strong> Follow the UG Boot page on your iPhone. Keep Loopback ON while it pairs and installs.</li>
+    </ol>
+  </section>
+
+  <footer>Built with care by <strong>UG 404</strong></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var btn=document.getElementById('copy-btn');
+  var agree=document.getElementById('agree-box');
+  var gated=document.querySelectorAll('[data-gated]');
+  var note=document.getElementById('gate-note');
+  function applyGate(){
+    var ok=agree.checked;
+    btn.disabled=!ok;
+    gated.forEach(function(el){
+      el.classList.toggle('disabled',!ok);
+      el.setAttribute('aria-disabled',String(!ok));
+      if(ok){el.removeAttribute('tabindex')}else{el.setAttribute('tabindex','-1')}
+    });
+    note.textContent=ok?'✅ Terms agreed — everything is unlocked.':'☝️ Check the box to unlock Buy Cert, VPN download & command copy.';
+  }
+  agree.addEventListener('change',applyGate);
+  gated.forEach(function(el){el.addEventListener('click',function(e){if(!agree.checked){e.preventDefault();showToast('Agree to the Terms first ☝️')}})});
+  applyGate();
+  var cmd=document.getElementById('cmd').textContent.trim();
+  var toast=document.getElementById('toast');
+  function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(function(){toast.classList.remove('show')},2300)}
+  function done(){btn.textContent='✅ Copied';btn.classList.add('done');showToast('Command copied — paste in a-Shell');setTimeout(function(){btn.textContent='📋 Copy command';btn.classList.remove('done')},2300)}
+  function fallback(){var ta=document.createElement('textarea');ta.value=cmd;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');done()}catch(e){showToast('Long-press the command to copy')}document.body.removeChild(ta)}
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(cmd).then(done).catch(fallback)}
+    else fallback();
+  });
+})();
+</script>
+</body>
+</html>
