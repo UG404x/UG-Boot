@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#14060a">
+<meta name="theme-color" content="#050505">
 <link rel="icon" href="assets/SibootLogo.png">
 <link rel="apple-touch-icon" href="assets/SibootLogo.png">
 <title>UG Boot</title>
@@ -30,13 +30,13 @@
 -->
 <style>
 :root {
-  --page: #14060a; --card: #210c11; --raised: #2e1218;
-  --control: rgb(250 204 212 / .07); --hairline: rgb(250 204 212 / .1); --hairline2: rgb(250 204 212 / .17);
-  --muted: #b08c94; --navy: #700e22; --blue: #ac1a32; --accent: #ff7082;
+  --page: #050505; --card: #100709; --raised: #1a0b10;
+  --control: rgb(255 45 85 / .07); --hairline: rgb(255 45 85 / .16); --hairline2: rgb(255 45 85 / .3);
+  --muted: #a98a91; --navy: #700e22; --blue: #ff2d55; --accent: #ff2d55;
   --positive: #4cc38a; --warning: #e5a140; --negative: #ff8a4c;
   --text: #fbf3f5; --secondary: rgb(245 226 231 / .64);
-  --wash: rgb(112 14 34 / .4); --seg: rgb(118 118 128 / .24); --seg-thumb: rgb(99 99 102 / .85);
-  --row-tint: rgb(250 204 212 / .025); --bar: rgb(20 6 10 / .9); --code: rgb(0 0 0 / .3); --switch-off: rgb(120 120 128 / .32);
+  --wash: rgb(255 45 85 / .28); --seg: rgb(118 118 128 / .24); --seg-thumb: rgb(99 99 102 / .85);
+  --row-tint: rgb(250 204 212 / .025); --bar: rgb(5 5 5 / .92); --code: rgb(0 0 0 / .3); --switch-off: rgb(120 120 128 / .32);
   --r-control: 12px; --r-card: 20px; --r-popup: 24px;
   --tabbar: 74px;
   /* Liquid Glass, as BariStore's tab bar has it, in the dark. */
@@ -134,18 +134,19 @@ a { color: var(--accent); text-decoration: none; }
 .back:active .icon { transform: translateX(-3px); }
 
 .brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-.brand .tile { width: 72px; height: 72px; border-radius: 19px; border: 1px solid var(--hairline); object-fit: cover;
-               background: var(--card); }
+.brand .tile { width: 84px; height: 84px; border-radius: 22px; border: 1px solid var(--hairline2); object-fit: cover;
+               background: #000; box-shadow: 0 0 42px rgb(255 45 85 / .45), 0 12px 32px rgb(0 0 0 / .6); }
 .brand .titles { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.brand h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; }
-.brand .sub { color: var(--secondary); font-size: 15px; margin-top: -4px; }
+.brand h1 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: 5px; text-transform: uppercase; }
+.brand .sub { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; margin-top: -4px; }
 .dotline { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--secondary); }
 .brand .note { color: var(--secondary); font-size: 15px; font-style: italic; margin: 2px 0 0; }
 .anchor { height: 0; scroll-margin-top: 64px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; transition: color .5s; }
 .page-title { text-align: center; font-size: 34px; font-weight: 500; margin: 0; padding-top: 4px; }
 
-.card { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--r-card); padding: 20px;
+.card { background: linear-gradient(180deg, var(--raised), var(--card)); border: 1px solid var(--hairline);
+        box-shadow: 0 10px 30px rgb(0 0 0 / .45); border-radius: var(--r-card); padding: 20px;
         display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .card > p:not([class]) { font-size: 16px; }
 .section-title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
@@ -192,8 +193,9 @@ a.btn { text-decoration: none; color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--r-control);
        border: 1px solid var(--hairline); background: var(--control); min-height: 44px; padding: 0 16px;
        font-size: 15px; font-weight: 500; text-align: center; }
-.btn.primary { width: 100%; min-height: 52px; padding: 0 20px; background: var(--blue); border-color: transparent;
-               color: #fff; font-size: 17px; font-weight: 600; }
+.btn.primary { width: 100%; min-height: 52px; padding: 0 20px; background: linear-gradient(135deg, #ff2d55, #b3002e);
+               border-color: transparent; box-shadow: 0 8px 28px rgb(255 45 85 / .4);
+               color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .4px; }
 .btn.primary:disabled { background: var(--control); color: var(--muted); opacity: 1; }
 .btn.small { min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 13px; flex: none; }
 .btn.danger { color: var(--negative); }
@@ -245,7 +247,7 @@ code.cmd { display: block; font: 13px/1.35 var(--mono); color: var(--text); word
 .linkrow { display: flex; gap: 8px; }
 .linkrow .input { flex: 1; min-width: 0; }
 .error { color: var(--negative); font-size: 15px; overflow-wrap: anywhere; }
-.footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 8px; }
+.footer { text-align: center; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding-top: 8px; }
 .req { display: flex; gap: 12px; align-items: flex-start; }
 .req .icon { width: 26px; height: 26px; margin-top: 1px; }
 .req .text { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
@@ -756,7 +758,7 @@ function hostOf(url) { try { return new URL(url).host; } catch (e) { return url;
 // --------------------------------------------------------------- the model
 
 const BUILT_IN = 'https://iamgasgass.github.io/iLoaderX/iloaderx.json';
-const ART = {iloaderx: 'AppLogo', sidestore: 'SideStoreLogo', livecontainer: 'LiveContainerLogo',
+const ART = {iloaderx: 'AppLogo', onyx: 'OnyxLogo', sidestore: 'SideStoreLogo', livecontainer: 'LiveContainerLogo',
              madeira: 'MadeiraLogo', altstore: 'AltStoreLogo', custom: 'DownloadsLogo'};
 const TOOLS = [
   {id: 'pairing', title: 'Pairing', art: 'PairingLogo'},
@@ -1154,7 +1156,7 @@ function render() {
     fill('surface', J([S.run, S.choice, S.custom, busy(), !!ui.upload, S.builds, ui.runPopup]), surface);
     fill('options', J([ui.options, ui.appIdMode, S.options, S.choice, S.custom, S.app_ids, S.account.team, S.run.running, busy()]), installOptions);
     fill('advanced', J([ui.advanced, S.choice, S.versions, S.builds, S.run.running]), advanced);
-    fill('footer', 'footer', () => h('p', {class: 'footer'}, 'by UG 404'));
+    fill('footer', 'footer', () => h('p', {class: 'footer'}, 'UG Boot \u00b7 by UG 404'));
   } else if (r === 'myapps') {
     fill('top', 'top', topBar);
     fill('header', J(myApps()), myAppsHeader);
@@ -1165,9 +1167,9 @@ function render() {
     fill('grid', J([S.updates.length]), toolGrid);
   } else if (r === 'about') {
     fill('top', 'top', topBar);
-    fill('header', 'header', () => brand('SibootLogo', 'UG Boot', null, 'UG Loader, from a terminal'));
+    fill('header', 'header', () => brand('SibootLogo', 'UG Boot', null, 'Install without PC'));
     fill('body', J([S.version, taskFor('about'), busy()]), aboutBody);
-    fill('footer', 'footer', () => h('p', {class: 'footer'}, 'by UG 404'));
+    fill('footer', 'footer', () => h('p', {class: 'footer'}, 'UG Boot \u00b7 by UG 404'));
   } else if (r.startsWith('tools/sources/')) {
     const key = r.slice('tools/sources/'.length);
     fill('top', 'back', () => topBar('Sources', 'tools/sources'));
@@ -1313,7 +1315,7 @@ function installHeader() {
   else if (d.vpn === true) dot = dotLine(d.paired && d.name ? d.name + (d.ios ? ' · iOS ' + d.ios : '') : 'Loopback on', 'positive');
   else if (d.vpn === false) dot = dotLine('Loopback off', 'negative');
   else dot = dotLine(d.paired ? 'Paired with ' + (d.name || 'this iPhone') : 'Not paired yet', 'muted');
-  return brand('SibootLogo', 'UG Boot', dot);
+  return brand('SibootLogo', 'UG Boot', dot, 'Install without PC');
 }
 
 function appCard() {
@@ -2106,7 +2108,7 @@ function aboutBody() {
     h('div', {class: 'meta'}, what)), url && h('button', {class: 'linkish', type: 'button', 'aria-label': name, onclick: () => openLink(url)},
     icon('out', 'accent')));
   return [
-    card(h('p', null, 'UG Boot installs iLoader X, SideStore, LiveContainer, Madeira, AltStore or any IPA on this iPhone, ' +
+    card(h('p', null, 'UG Boot installs UG Loader, ONYX, SideStore, LiveContainer, Madeira, AltStore or any IPA on this iPhone, ' +
                       'with no computer, and has iLoader X’s tools.'),
       meta('It runs in ' + APP() + ' and shows this page in its browser. Keep ' + APP() + ' open while UG Boot works: iOS stops ' +
            'it in the background. While you pair, a Picture in Picture keeps it running. ' +
@@ -2120,6 +2122,7 @@ function aboutBody() {
       credit('BariStore', 'The a-Shell and rootshell engine (MIT)', 'https://github.com/barismd/BariStore'),
       credit('idevice', 'Device protocols (MIT)', 'https://github.com/jkcoxson/idevice'),
       credit('StikDebug', 'JIT', 'https://github.com/StephenDev0/StikDebug'),
+      credit('ONYX', 'Pak loader by UG 404', 'https://github.com/UG404x/ONYX'),
       credit('SideStore, LiveContainer, AltStore, Madeira', 'The apps UG Boot installs', null),
       credit('a-Shell', 'The terminal UG Boot runs in', 'https://github.com/holzschu/a-shell'))),
   ];

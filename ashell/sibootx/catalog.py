@@ -1,6 +1,6 @@
 """What the Install tab installs, as iLoader X has it
 (`SideStoreDownloader.swift`): iLoader X itself, SideStore,
-LiveContainer + SideStore, Madeira and AltStore, each from where
+LiveContainer + SideStore, Madeira, AltStore and ONYX, each from where
 iLoader X gets it, and an IPA of the user's (Custom).
 
 * iLoader X, SideStore and LiveContainer + SideStore: their GitHub
@@ -35,13 +35,13 @@ class CatalogError(RuntimeError):
     pass
 
 
-ILOADERX, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM = (
-    "iloaderx", "sidestore", "livecontainer", "madeira", "altstore", "custom")
-ALL = (ILOADERX, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM)
+ILOADERX, ONYX, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM = (
+    "iloaderx", "onyx", "sidestore", "livecontainer", "madeira", "altstore", "custom")
+ALL = (ILOADERX, ONYX, SIDESTORE, LIVECONTAINER, MADEIRA, ALTSTORE, CUSTOM)
 STABLE, NIGHTLY = "stable", "nightly"
 
 # Its full name, and what the Install button and the steps call it.
-NAMES = {ILOADERX: "UG Loader", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer + SideStore",
+NAMES = {ILOADERX: "UG Loader", ONYX: "ONYX", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer + SideStore",
          MADEIRA: "Madeira", ALTSTORE: "AltStore", CUSTOM: "Custom .ipa"}
 SHORT = dict(NAMES, **{LIVECONTAINER: "SS + LiveContainer"})
 # GitHub "owner/repo" each comes from, and the release asset for the builds
@@ -51,19 +51,25 @@ MADEIRA_REPO = "willfaust/Madeira"
 # the bundle identifier it is published under.
 ILOADERX_REPO = "iamgasgass/iLoaderX"
 ILOADERX_ID = "com.iamgasgass.iloaderx"
-REPOS = {ILOADERX: ILOADERX_REPO, SIDESTORE: "SideStore/SideStore",
+# ONYX (UG 404's pak loader): its repository, whose latest release is
+# expected to carry ONYX.ipa. No release is published there yet
+# (checked 2026-12-14: releases list empty), so picking ONYX answers
+# 404 until the first release with that asset is out.
+ONYX_REPO = "UG404x/ONYX"
+ONYX_ID = "com.ug404.onyx"
+REPOS = {ILOADERX: ILOADERX_REPO, ONYX: ONYX_REPO, SIDESTORE: "SideStore/SideStore",
          LIVECONTAINER: "LiveContainer/LiveContainer", MADEIRA: MADEIRA_REPO}
-ASSETS = {ILOADERX: "iLoaderX.ipa", SIDESTORE: "SideStore.ipa",
+ASSETS = {ILOADERX: "iLoaderX.ipa", ONYX: "ONYX.ipa", SIDESTORE: "SideStore.ipa",
           LIVECONTAINER: "LiveContainer+SideStore.ipa"}
 # The bundle identifier each is published under, before signing appends the
 # team; the URL scheme that opens it, for the finished install's button.
-BUNDLE_IDS = {ILOADERX: ILOADERX_ID, SIDESTORE: "com.SideStore.SideStore",
+BUNDLE_IDS = {ILOADERX: ILOADERX_ID, ONYX: ONYX_ID, SIDESTORE: "com.SideStore.SideStore",
               LIVECONTAINER: "com.kdt.livecontainer", MADEIRA: "com.willfaust.madeora",
               ALTSTORE: "com.rileytestut.AltStore"}
 URL_SCHEMES = {ILOADERX: "iloaderx://", SIDESTORE: "sidestore://", LIVECONTAINER: "livecontainer://",
                ALTSTORE: "altstore-classic://"}
 # The start of every file a build is kept under.
-STEMS = {ILOADERX: "iLoaderX", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer+SideStore",
+STEMS = {ILOADERX: "iLoaderX", ONYX: "ONYX", SIDESTORE: "SideStore", LIVECONTAINER: "LiveContainer+SideStore",
          MADEIRA: "Madeira", ALTSTORE: "AltStore", CUSTOM: "Custom"}
 
 # LiveContainer's last nightly before its repository went (18 September
@@ -124,6 +130,8 @@ def recognize(bundle_id, sidestore_inside):
         return MADEIRA
     if base(ILOADERX):
         return ILOADERX
+    if base(ONYX):
+        return ONYX
     return None
 
 
