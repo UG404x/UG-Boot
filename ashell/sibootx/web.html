@@ -9,6 +9,7 @@
 <link rel="icon" href="assets/SibootLogo.png">
 <link rel="apple-touch-icon" href="assets/SibootLogo.png">
 <title>UG Boot</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;900&display=swap" rel="stylesheet">
 <!--
   UG Boot's app, served by UG Boot itself on this iPhone's loopback (web.py)
   while it runs in a-Shell, and shown in a-Shell's own browser:
@@ -472,6 +473,55 @@ button:focus-visible, .field:focus-visible { outline: 2px solid var(--accent); o
   background: linear-gradient(145deg, rgb(255 255 255 / .055), rgb(255 255 255 / .018)); } }
 :root[data-theme="dark"] .card, :root[data-theme="dark"] .rows, :root[data-theme="dark"] .field {
   background: linear-gradient(145deg, rgb(255 255 255 / .055), rgb(255 255 255 / .018)); }
+
+/* ===== UG Boot v2 design (ug-boot-v2.html), applied exactly: visual only ===== */
+:root{--red:#ff2d55;--mute:#c9b3b9;--spring:cubic-bezier(.34,1.56,.64,1);--disp:Unbounded,system-ui,sans-serif;--page:#000;--muted:#c9b3b9;--r-card:28px;--r-control:20px}
+body{font:15px/1.45 -apple-system,system-ui,sans-serif;background:#000;color:#fff;overflow-x:hidden}
+body::before,body::after,#view::before{content:"";position:fixed;width:250px;height:250px;border-radius:42% 58% 60% 40%;background:linear-gradient(140deg,var(--red),#66001b);filter:blur(26px);opacity:.75;pointer-events:none;z-index:0;animation:drift 11s ease-in-out infinite alternate}
+body::before{top:5%;left:-100px}
+body::after{top:44%;right:-120px;animation-delay:-4s}
+#view::before{bottom:-70px;left:8%;animation-delay:-8s}
+@keyframes drift{to{transform:translate(80px,60px) rotate(170deg) scale(1.2);border-radius:62% 38% 35% 65%}}
+#view{position:relative;z-index:1;max-width:430px;padding-left:18px;padding-right:18px}
+.card,.rows,.field,.tool-tile,.sheet-body .card{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 60%,rgba(255,45,85,.08));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.18);border-radius:28px;box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -10px 24px rgba(255,45,85,.1),0 16px 40px rgba(0,0,0,.4)}
+.card{padding:8px}
+.card>*{margin-left:12px;margin-right:12px}
+.card>:first-child{margin-top:12px}.card>:last-child{margin-bottom:12px}
+.brand{position:relative;padding-top:26px;gap:18px}
+.brand::before{content:"";position:absolute;top:14px;left:50%;width:224px;height:224px;margin-left:-112px;border-radius:50%;background:conic-gradient(transparent 20%,var(--red),transparent 55%,#ffb3c1,transparent 90%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 0);animation:spin 4s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand .tile{width:204px;height:204px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 3px 6px rgba(255,255,255,.45),inset 0 -24px 40px rgba(255,45,85,.45),0 0 50px rgba(255,45,85,.45)}
+.brand h1,.page-title{font-family:var(--disp);font-weight:900;background:linear-gradient(115deg,#fff 0,#fff 20%,rgba(255,255,255,.3) 35%,#fff 50%,rgba(255,130,155,.6) 70%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7);filter:drop-shadow(0 6px 14px rgba(255,45,85,.85));animation:shine 4s linear infinite}
+.brand h1{font-size:58px;line-height:1.1;letter-spacing:3px}
+.brand .sub{font-family:var(--disp);font-size:19px;letter-spacing:3px;color:#fff}
+.brand .titles::after{display:none}
+@keyframes shine{from{background-position:200% 0}to{background-position:0 0}}
+.page-title{font-size:30px;margin:24px 4px 16px}
+.meta,.note,.desc,.status{color:var(--mute)}
+.btn{border-radius:20px;transition:scale .35s var(--spring)}
+.btn:active:not(:disabled),.tool-tile:active,.row.choice:active,.field.picker:active:not(:disabled),.round:active,.pick:active{scale:.95;transform:none}
+.btn.primary{height:66px;border-radius:26px;border:1px solid rgba(255,255,255,.4);background:linear-gradient(180deg,rgba(255,85,120,.9),rgba(214,10,55,.75));box-shadow:inset 0 2px 2px rgba(255,255,255,.55);font:900 17px var(--disp);text-shadow:0 1px 8px #5a0016;animation:breathe 2.4s ease-in-out infinite alternate}
+@keyframes breathe{from{filter:drop-shadow(0 0 8px rgba(255,45,85,.5))}to{filter:drop-shadow(0 0 22px rgba(255,45,85,.95))}}
+.row{min-height:52px;padding:12px;border-radius:20px}
+.row.choice.on{background:linear-gradient(135deg,rgba(255,45,85,.45),rgba(255,45,85,.12));box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 18px rgba(255,45,85,.35)}
+.switch{width:50px;height:30px}
+.switch span{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 3px #0008}
+.switch span::after{width:24px;height:24px;top:3px;left:3px;background:linear-gradient(#fff,#ffd5dd);transition:left .4s var(--spring),width .2s}
+.switch input:checked+span{background:var(--red)}
+.switch input:checked+span::after{left:23px;transform:none}
+.input,.field input{padding:12px;border-radius:16px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;font-size:16px}
+.input:focus{box-shadow:inset 0 0 0 1px var(--red),0 0 18px rgba(255,45,85,.6)}
+.log{padding:16px;font:12px/1.7 ui-monospace,Menlo,monospace;color:var(--mute);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 60%,rgba(255,45,85,.08));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+#tabbar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;max-width:406px;margin:auto;transform:none;padding:6px;border-radius:34px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 60%,rgba(255,45,85,.08));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 16px 40px rgba(0,0,0,.4)}
+#tabbar button{font-size:11px;color:var(--mute);padding:8px 0;border-radius:28px;gap:3px}
+#tabbar button.on{color:#fff}
+#tabbar button .icon{width:22px;height:22px;stroke-width:1.8;transition:scale .5s var(--spring)}
+#tabbar button.on .icon{scale:1.22}
+#tabbar .lens{top:6px;bottom:6px}
+#tabbar .lens::before{border-radius:28px;background:linear-gradient(180deg,rgba(255,120,150,.5),rgba(255,45,85,.2));box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 0 22px rgba(255,45,85,.6)}
+#toast{top:calc(10px + env(safe-area-inset-top));bottom:auto;padding:13px 22px;border-radius:99px;background:rgba(40,6,14,.85);border:1px solid rgba(255,255,255,.3);box-shadow:0 0 30px rgba(255,45,85,.6)}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>

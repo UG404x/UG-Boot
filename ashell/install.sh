@@ -22,7 +22,7 @@
 # (sibootx/ashell.py). Pasted anywhere else (Open Minis, a computer), the line
 # installs nothing and says where siboot X runs (as BariStore 1.3.0's does).
 # NOTE: SHA256 below is stamped by ashell/build.py at build time; do not hand-edit.
-SHA256=eee83496d79452effd4c0e97f66bbce2f8217b78502256dbd33e7c59e531268e
+SHA256=24f9f9b49d6d9ebab28f6210445216799014c8d9d9678206519a8a25ad2c958a
 VERSION=2.9.0
 BRANCH=main
 FILE=ashell/bin/ugboot.zip
