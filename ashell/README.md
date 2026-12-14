@@ -1,0 +1,780 @@
+# siboot X for a-Shell
+
+> [!TIP]
+> **The recommended siboot X**, in a-Shell or a-Shell mini. Pairing with Settings ("Pair with
+> siboot X") and installing are confirmed on an iPhone in a-Shell (siboot X 2.6.1, December 2026).
+> siboot X for iSH ([`../ish`](../ish#readme)) and for Node.js Lab ([`../nodelab`](../nodelab#readme))
+> are confirmed too.
+
+iLoader X, from a terminal. siboot X is a fork of
+[siboot by FrizzleM](https://github.com/FrizzleM/siboot) that installs
+[iLoader X](https://github.com/iamgasgass/iLoaderX) in place of iLoader X,
+and hands it its pairing file and the certificate it was signed with.
+siboot X installs iLoader X, SideStore,
+LiveContainer + SideStore, Madeira, AltStore or any IPA onto the iPhone it
+runs on, signed with your own Apple Account, from
+[a-Shell](https://apps.apple.com/app/id1473805438) or
+[a-Shell mini](https://apps.apple.com/app/id1543537943) (free, App Store): no
+computer, no certificate, no other app to pair with. It also has iLoader X's
+tools, in iLoader X's design: sideloaded apps and their refresh,
+certificates, pairing, JIT, entitlements and sources.
+
+It's a Python program that a-Shell's own Python runs, on
+[BariStore](https://github.com/barismd/BariStore)'s engine for a-Shell
+([below](#how-it-runs-in-a-shell)), and it shows its app as a page in a-Shell's
+own browser. The rootshell build ([`../rootshell`](../rootshell)) stopped
+working when rootshell 1.0.17 took WebAssembly out; it is kept, discontinued,
+and the same source also builds siboot X for iSH ([`../ish`](../ish#readme)).
+
+## Running it
+
+Needs iOS 27 or later, Wi-Fi, and, from the App Store, a-Shell (or a-Shell
+mini, much smaller) and, for [Loopback](#loopback-clash-mi), [Clash
+Mi](https://apps.apple.com/app/id6744321968) or [WireGuard](https://apps.apple.com/app/id1441195209)
+([how](#loopback-wireguard)). Before the first run:
+
+1. **Developer Mode: On** (Settings › Privacy & Security › Developer Mode, then
+   Restart). Not listed? It shows once siboot X is waiting to pair, so turn it on
+   then; the iPhone restarts, and the next run keeps the pairing.
+2. **Loopback:** on Wi-Fi, connect Clash Mi with iLoader X's
+   [Loopback.yaml](https://iamgasgass.github.io/iLoaderX/loopback.html#clashmi)
+   (Mobile Data Mode too), or turn it on in WireGuard: siboot X shows how when
+   it's off (Settings › iPhone › **Set up Loopback** too). LocalDevVPN, taken
+   down from the App Store, still works where it's installed.
+3. **Local Network:** tap **Allow** when a-Shell asks. siboot X asks before the
+   first pairing; turned down, it's under Settings › Privacy & Security › Local
+   Network › a-Shell.
+
+Then paste this line into a-Shell and press Return:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/iamgasgass/sibootX/main/ashell/install.sh | sh
+```
+
+It installs siboot X and opens it; later, type `sibootx`. The first time, the
+terminal shows the same list (press Return if it waits). siboot X opens its page
+in a-Shell's browser ([below](#the-app)). Pick the app on the Install tab and
+tap **Install**.
+
+The first install pairs this iPhone with siboot X: tap **Start pairing**, and a
+Picture in Picture appears: it keeps a-Shell running while you're in Settings,
+and shows the code. Open Settings › Privacy & Security › Developer Mode, scroll
+to the bottom, tap **Pair with siboot X**, and enter your passcode, then the
+6-digit code. Go back to a-Shell once Settings says it's paired; siboot X keeps
+the pairing and doesn't ask again. Then your Apple Account email, password and
+verification code, and, if the account is on more than one developer team,
+which team signs. siboot X keeps the sign-in Apple gives back, never the
+password, and asks again only once that runs out. After the first install,
+trust your Apple Account in Settings › General › VPN & Device Management. A
+free account's apps last 7 days (My apps refreshes them); a paid team's last a
+year.
+
+Keep a-Shell in front while siboot X works: iOS stops a-Shell in the background,
+unless a Picture in Picture keeps it running (pairing, and SideStore's
+certificate). A task iOS cut short says so: run it again with a-Shell in front.
+
+[`install.sh`](install.sh) downloads [`bin/sibootx.zip`](bin) from this
+repository (from jsDelivr where raw.githubusercontent.com is blocked), checks
+it against the SHA-256 the script carries before anything in it runs, keeps it
+in Documents/.sibootx/app, puts the `sibootx` command in Documents/bin, where
+a-Shell finds commands, and starts it. The command runs the zip, which Python
+imports from as it is. Started from the install line, siboot X gets no terminal
+input (the line is a pipe): quit it from Settings › Quit siboot X or with
+Ctrl-C.
+
+| Command | |
+|---|---|
+| `sibootx` | Opens siboot X. Typed in another a-Shell window while siboot X runs, it opens that one's page. |
+| `sibootx update` | Puts the published build in place of this one (also: About › Check for updates, which starts siboot X again into it; or the install line again). |
+| `sibootx refresh` | Refreshes every app siboot X installed (`sibootx refresh <bundle ID>`: one of them) and answers in one line. With siboot X running, that one refreshes; otherwise it refreshes in this window, without the page. For a Shortcut: [below](#refreshing-from-shortcuts), or Settings › Shortcuts. |
+| `sibootx openjit APP` | Enables JIT for an app (its name or bundle id) and opens it. |
+| `sibootx openjit lc APP` | Opens an app inside LiveContainer with JIT at once (APP: its identifier, as Tools › JIT › In LiveContainer shows it). |
+| `sibootx log` | Prints siboot X's log, to share when something goes wrong. |
+| `sibootx --version` | Its version. |
+
+siboot X runs in its a-Shell window until it's quit: Settings › **Quit siboot X**,
+`quit` typed in that window, or Ctrl-C. `refresh` typed there refreshes your
+apps, as **My apps** does.
+
+### Refreshing from Shortcuts
+
+A free Apple Account's apps last 7 days. `sibootx refresh` renews every app
+siboot X installed, keeping its data, so a Shortcut can do it, through a-Shell's
+or a-Shell mini's **Execute Command**.
+
+**Ready-made ones**, linked as in siboot under My Apps' count, and in Settings ›
+Shortcuts: the refresh shortcut, for either loopback.
+
+- **[sibootx refresh, Clash Mi](https://www.icloud.com/shortcuts/0c3c4e84df0f4854b6ad93a4dfe4f29d)** (recommended; Settings: "Refresh shortcut
+  (Clash Mi)"):
+  1. **Start VPN Service** (Clash Mi): on.
+  2. **Execute Command** (a-Shell): `sibootx refresh`.
+  3. **Show Alert** "sibootx": what the command answered.
+  4. **Start VPN Service** (Clash Mi): off.
+- **[sibootx Refresh, LocalDevVPN](https://www.icloud.com/shortcuts/8dab337838e64e14a9bddce7835cddb5)** (where LocalDevVPN is still
+  installed; Settings: "Refresh shortcut (LocalDevVPN)"): the same, with
+  **LocalDevVPN** connect and disconnect around it.
+
+In a-Shell mini, put a-Shell mini's **Execute Command** in place of
+a-Shell's. Through WireGuard, put **Set VPN** (Connect, then Disconnect, Loopback)
+in place of the two loopback actions.
+
+To make one yourself, in the Shortcuts app:
+
+1. **Set VPN**: Connect, Clash Mi (or Loopback, WireGuard's tunnel).
+2. **Wait**: 3 seconds.
+3. **Execute Command** (a-Shell): `sibootx refresh`; under Show More, **Open the
+   app to execute the commands?**: **Yes** (in the background, a-Shell's
+   commands get no network).
+
+a-Shell comes to the front and siboot X answers in one line, "Refreshed
+SideStore, LiveContainer.", or why not: keep a-Shell in front until then. A
+refresh needs what an install needs (Wi-Fi, Loopback, the pairing; Mobile
+Data Mode needs the page, so on mobile data alone it says to join Wi-Fi). Most
+apps get a new profile in seconds; one signed with another certificate is
+signed and installed again. What only you can answer (a sign-in Apple asks for
+again, which team signs) stops it, and it says so: open siboot X and refresh
+from **My apps**. With siboot X running already, that one refreshes, and its page
+shows it.
+
+To have it run by itself, get or make that Shortcut, then Shortcuts › Automation ›
+New Automation: **Time of Day**, Daily (or **When Charger Is Connected**),
+**Run Immediately**, then **Run Shortcut** with it. Once a day keeps 7-day apps
+going.
+
+## The app
+
+iLoader X's tabs, drawn as iLoader X draws them (its colours, its art,
+its words), with the gear for Settings at the top. The same page as the
+rootshell build's ([`../rootshell/README.md`](../rootshell#the-app) has every
+tab), with what a-Shell needs:
+
+- a-Shell's browser opens no other app, so **Open**, LiveContainer's
+  certificate link and the links in About go through siboot X, which hands them
+  to iOS (a-Shell's `openurl`).
+- It has no share sheet: an exported pairing file or certificate is saved in
+  the Files app, On My iPhone › a-Shell › siboot X. **Copy** in Settings › Log
+  uses a-Shell's clipboard.
+- **Pairing** and **Use SideStore's certificate** start a Picture in Picture
+  from your tap, which keeps a-Shell running behind Settings (or SideStore and
+  Safari) and shows the code or what to do next. If iOS closes it, the pairing
+  popup offers it again.
+- SideStore answers its certificate request by opening siboot X's address in
+  Safari: the page there says to go back to a-Shell, where siboot X asks before
+  it signs with that certificate. SideStore builds on AltSign write it with
+  the empty password, whatever password they send (SideInstaller #130): siboot
+  X tries the one sent, then the empty one, then this Apple ID's certificate
+  IDs, and reads the archives OpenSSL 1.x and LibreSSL write (Triple DES and
+  RC2, which a-Shell's `cryptography` lacks).
+- **Install to LiveContainer** hands a picked IPA to LiveContainer from an
+  address of siboot X's own (one for that file), with a Picture in Picture
+  keeping a-Shell running behind LiveContainer meanwhile.
+- Back from the background, the page says **Reconnecting…** while siboot X makes
+  its listener again; after an update it reloads by itself.
+
+Each app is signed as iLoader X signs it, and handed what iLoader X
+hands it ([`sibootx/install.py`](sibootx/install.py),
+[`sibootx/handoff.py`](sibootx/handoff.py)), as in the rootshell build. A custom
+IPA, once installed, is kept under its own name, so a later refresh that signs
+it again still has it. Signing leaves out an IPA's Apple Watch app, which
+still names the app's old identifier, as installd checks (IPAs with one
+installed only once it was deleted by hand), and what macOS added to it,
+`__MACOSX/` and `._` (AppleDouble) files: Nightflix's newest IPA has one beside
+its app, and the install failed on it.
+
+### What comes from BariStore (2.1.0 to 2.3.0)
+
+Everything BariStore 1.3.2 has for a store that fits siboot X's tabs:
+
+- **Settings**: Appearance (System, Light, Dark, OLED black); anisette
+  servers of your own (added, checked, removed; an HTTP one only after a
+  warning); **Install options**, the defaults for each install (remove app
+  extensions, Increased Memory Limit); **Storage** (the cache and the stored
+  IPAs, each cleared apart); **Log** (shown, copied, and **Run checks**, a
+  report of what siboot X sees); **Shortcuts** (the commands to paste into a
+  Shortcuts automation); **Reset siboot X**; a task iOS stopped half-way is
+  told on the next start.
+- **Enterprise certificate** (Settings): a `.p12` and the provisioning
+  profile made for it sign every app instead of the Apple ID, checked first
+  (password, made for that certificate, not expired, this iPhone). Nothing
+  needs refreshing until the profile ends. With a profile for one App ID,
+  every app (its extensions too) is signed with that App ID, each under an
+  identifier of its own, so apps stay side by side, as Feather and zsign
+  sign. An app the Apple ID signed is installed anew beside its old copy
+  (iOS won't take it over itself): delete the old one.
+- **Connecting** (BariStore 1.3.3): when the iPhone's pairing service isn't on
+  its usual port, siboot X asks mDNSResponder, then tries every dynamic port,
+  showing how far; the port found is kept. If nothing answers, restart the
+  iPhone.
+- **Switching from another version?** (Settings): the switch file BariStore
+  makes (Options › Switch to a-Shell, on Open Minis or rootshell) or another
+  siboot X, opened with its password: siboot X takes over its pairing, Apple ID
+  session, team, certificate, anisette identity, sources, settings and app list
+  (BariStore's written again in siboot X's fields). A file saved in a-Shell's
+  folder is listed and deleted once taken; otherwise choose it in Files. IPAs
+  stay behind. siboot X's iSH, Minis and rootshell builds don't make this file
+  yet.
+- **Install options** on the Install tab, for the next install: extensions,
+  Increased Memory Limit, a picture of yours as the app's icon, an App ID typed
+  or reused, a LiveContainer copy (LiveContainer2, LiveContainer3…) to keep
+  next to the first.
+- **My Apps**: per app, Increased Memory Limit and its icon, kept for every
+  later signing, and **Sign again** over itself (its data stays); **Updates**
+  from your sources (one app or all), each app following the source's track
+  you pick (stable or beta); a newer siboot X is listed there too, with
+  **Check for updates** (the sources read again). **Give it the certificate**
+  on LiveContainer (its JIT-less mode), whenever. Apps deleted on the Home
+  Screen are forgotten when the list is read, so no refresh installs them
+  again.
+- **Tools › Certificates › Import a certificate**: a `.p12` exported where it
+  signs (siboot X or BariStore on another device, iLoader X, SideStore), checked
+  with Apple, then signed with, so neither revokes the other's.
+- **Tools › JIT**, as StikDebug serves it (BariStore 1.3.3): without TXM the
+  app is attached and let go; with TXM it's served until it lets go
+  (Universal, Legacy, Geode, maciOS), on its own tunnel, the iPhone's
+  heartbeat answered, and a-Shell kept running with silent audio only while
+  an app is served. Auto picks as StikDebug does: its lists, LiveContainer,
+  else what siboot X found in the app's code when it signed it. A script per
+  app, or `sibootx openjit APP [script]`. Since 2.9.0, an app inside
+  LiveContainer too ([above](#whats-new-in-290)).
+- **Sources**: an app's page has **To LiveContainer** (through LiveContainer's
+  own Sources when the app comes from one).
+
+Not ported: BariStore's Featured store, which is siboot X's Install tab (its
+builds) and Sources tool; its plain LiveContainer pick, whose repository is
+gone (siboot X installs LiveContainer + SideStore from the mirror iLoader X
+uses, and LiveContainer2/3 copies from it).
+
+### How the page is kept to this iPhone, and to itself
+
+([`sibootx/web.py`](sibootx/web.py))
+
+- Every path starts with 128 random bits, kept from run to run so a page left
+  open finds siboot X again. Any app on the iPhone, and any website open in
+  Safari, can reach a loopback port, but none can guess them.
+- The listener is on 127.0.0.1 alone, and the Host header must name the
+  loopback and the port: no DNS rebinding.
+- What's tapped is POSTed as JSON, from the page's own origin when the browser
+  names one, so a form on another site can't send it. The one link others open
+  is the one SideStore opens with its certificate: it only starts a check, and
+  nothing changes until you say yes.
+- The page loads no script from anywhere else, can't be framed, and sends no
+  referrer: its address carries the key. Pictures may come from the sources'
+  own https addresses (their apps' icons and screenshots).
+- Everything it shows from sibootx is set as text, never as markup.
+- An answer goes to the question that asked for it and no further: the password
+  is never sent back to the page, and the log never holds an email, a password,
+  a code or the page's key.
+
+## What's new in 2.9.0
+
+**JIT for an app inside LiveContainer**, in one tap. **Tools › JIT › In LiveContainer** reads
+LiveContainer's apps in its own Documents, through house_arrest, as LiveContainer lists them: each
+`Documents/Applications/*.app`, its Info.plist and LCAppInfo.plist (the identifier LiveContainer gives it,
+its name and version). Its hidden and locked apps are left out, since LiveContainer asks for Face ID
+before it shows or opens them, and so are the apps it shares with LiveContainer2 and 3: they are in its
+app group, which house_arrest doesn't open.
+
+**Enable JIT** on one starts LiveContainer under the debugger with the launch argument `-selected` and
+the app's folder, as LiveContainer's own JIT launch does: `selected` is the setting LiveContainer reads at
+start to know which app to run, and a launch argument comes first in what it reads, so the app opens at
+once, with no LiveContainer screen in between. LiveContainer is then served as Tools › JIT serves any
+app: attached and let go without TXM; with TXM, served with Universal (what LiveContainer's apps ask
+for), or the script picked for that app (kept as `lc:` and its identifier). An app LiveContainer never
+ran gets its data container first, as LiveContainer's own first run makes it (LCContainerInfo.plist and
+LCDataUUID): without one LiveContainer stops at "Container not found!".
+
+**`sibootx openjit lc APP [script]`** does the same from a Shortcut (Settings › Shortcuts lists it),
+with the identifier Tools › JIT › In LiveContainer shows: the running siboot X opens it, or this window
+does without the page.
+
+## What's new in 2.8.4
+
+The two refresh shortcuts shared again with siboot's options on a-Shell's **Execute Command**
+(`keepGoing`, and the window closed when it's done), as siboot's own shortcut has them:
+[sibootx refresh](https://www.icloud.com/shortcuts/0c3c4e84df0f4854b6ad93a4dfe4f29d) (Clash Mi, recommended) and
+[sibootx Refresh](https://www.icloud.com/shortcuts/8dab337838e64e14a9bddce7835cddb5) (LocalDevVPN). Every link to them is theirs now.
+
+## What's new in 2.8.3
+
+**The two refresh shortcuts, made again for a-Shell**: [sibootx refresh](https://www.icloud.com/shortcuts/0c3c4e84df0f4854b6ad93a4dfe4f29d)
+(Clash Mi, recommended) and [sibootx Refresh](https://www.icloud.com/shortcuts/8dab337838e64e14a9bddce7835cddb5) (LocalDevVPN) now run
+a-Shell's **Execute Command** (a-Shell mini's before); the links in My Apps, Settings, the READMEs and
+iLoader X's install page are theirs. In a-Shell mini, swap that action for a-Shell mini's.
+
+## What's new in 2.8.2
+
+**The refresh shortcut for Clash Mi, the recommended one**: [sibootx refresh](https://www.icloud.com/shortcuts/0c3c4e84df0f4854b6ad93a4dfe4f29d) turns Clash Mi on
+(its Start VPN Service), runs `sibootx refresh`, shows the answer and turns Clash Mi off. My Apps links
+it first ("this shortcut (Clash Mi), or this one (LocalDevVPN)"), and Settings › Shortcuts has
+**Refresh shortcut (Clash Mi)** and **Refresh shortcut (LocalDevVPN)**
+([both](#refreshing-from-shortcuts)).
+
+## What's new in 2.8.1
+
+**The refresh shortcut**: My Apps says "You can automate the refresh with
+[this shortcut](https://www.icloud.com/shortcuts/8dab337838e64e14a9bddce7835cddb5)" under its count, as siboot's My apps does, and the link opens it in Shortcuts
+(before, it pointed at Settings' commands). It runs `sibootx refresh`
+([what it does](#refreshing-from-shortcuts)). Settings › Shortcuts has **Get the refresh shortcut**
+too, and names a-Shell's action as a-Shell does, **Execute Command** (it said "Run Command", iSH's).
+`install.sh`, pasted outside a-Shell, no longer calls iSH the recommended way: a-Shell and a-Shell mini
+are, as every README says.
+
+## What's new in 2.8.0
+
+[siboot 2.3.0](https://github.com/FrizzleM/siboot/commit/899a486)'s **Loopback through WireGuard**,
+now that LocalDevVPN is gone, in siboot X; Node.js Lab's siboot X (2.8.0-nodelab.1) and iSH's
+(1.6.0, [how](../ish/README.md#whats-new-in-160)) have it too.
+
+### Loopback: WireGuard
+
+siboot X reaches the iPhone it runs on through a VPN that hands every connection for 10.7.0.1 back to
+the iPhone, source and destination swapped: its pairing service, its device tunnel and lockdownd take
+them as they take a computer's. LocalDevVPN did that until it was taken down from the App Store
+(December 2026), and sing-box MT is going too, so it's WireGuard now. WireGuard can't hand packets back
+by itself, so siboot X answers it: while siboot X runs (its page, `sibootx refresh` and `sibootx
+openjit` too), it's the WireGuard server at 127.0.0.1:51820
+([`sibootx/device/wireguard.py`](sibootx/device/wireguard.py)), and sends each IPv4 packet for 10.7.0.1
+back with the addresses swapped, as SideStore's em_proxy does, with em_proxy's keys (SideStore's own
+WireGuard tunnel, SideStore.conf, works too). **Save Loopback.conf** puts the tunnel in Files (On My
+iPhone › a-Shell › sibootx); in WireGuard, tap +, then Create from file or archive, and pick it.
+[iamgasgass.github.io/iLoaderX/loopback.html](https://iamgasgass.github.io/iLoaderX/loopback.html) has
+the same file, which iLoader X 1.7.0 answers too. It works only while siboot X runs, and WireGuard stops
+in Airplane Mode. While another app holds the port (SideStore or iLoader X, in the background), siboot X
+can't answer, and says to close that app.
+
+siboot X checks Loopback by connecting to 10.7.0.1 at a port it listens on itself: the connection
+reaches it only through the loopback. When it's off, Install and what you start show **Turn on
+Loopback** (Settings › iPhone › **Set up Loopback** too), and carry on by themselves once it answers.
+LocalDevVPN, where it's still installed, keeps working as before.
+
+### Loopback: Clash Mi
+
+[Clash Mi](https://apps.apple.com/app/id6744321968) (mihomo, free on the App Store) hands connections
+back by itself, as LocalDevVPN did, and keeps going in Airplane Mode, so Mobile Data Mode works through
+it. It takes iLoader X's profile,
+[`Loopback.yaml`](https://iamgasgass.github.io/iLoaderX/Loopback.yaml): on the iPhone, open
+[iLoader X's Loopback page](https://iamgasgass.github.io/iLoaderX/loopback.html#clashmi) and tap **Add
+to Clash Mi**, then **Add** (or, in Clash Mi, + › Add Profile Link with that address); choose
+**Loopback** and **Connect**. Only 10.7.x.x goes into it, with the default route left out, and its
+tunnel is 10.7.1.1, LocalDevVPN's address; mihomo's `loopback-address` hands every TCP connection for
+10.7.0.1 back to the iPhone, which is how siboot X checks Loopback here and how it reaches the device.
+The rest of the internet goes on as without a VPN, and siboot X needn't stay open for it. Confirmed
+working on an iPhone in siboot X, Mobile Data Mode included, as in iLoader X (December 2026). iOS connects
+one VPN at a time: Clash Mi or WireGuard's Loopback, not both.
+
+## What's new in 2.7.0
+
+[siboot 2.2.0](https://github.com/FrizzleM/siboot/commit/c4c475c)'s **Mobile Data Mode (beta)**
+(SideInstaller 2.3.0's), in siboot X; Node.js Lab's siboot X 2.7.0 has it too.
+
+### Mobile Data Mode (beta)
+
+On mobile data without Wi-Fi, iOS refuses every new connection the loopback carries to the iPhone's
+pairing service, on every port; in Airplane Mode it takes them, and a tunnel opened then keeps working
+once mobile data is back (SideInstaller's notes: iPhone 16, iOS 27.2.1). a-Shell's `ifconfig` tells
+Wi-Fi (an `en` interface with an IPv4 address, en0 or not, as since 2.6.0) from mobile data (a `pdp_ip`
+interface that is up with an IPv4 address or a global IPv6 one).
+
+So when what you start (an install, a refresh, a tool) needs a new tunnel on mobile data alone,
+siboot X asks whether to try Mobile Data Mode or use Wi-Fi, the stable way. Tried, a popup walks you
+through Control Center to turn Airplane Mode on (it carries on by itself once mobile data is gone and
+Loopback still answers, and says so when it dropped), siboot X opens the tunnel, and
+another popup has Airplane Mode turned off before the sign-in, the download, Apple's signing or JIT's
+disk image. Every device service goes through that one tunnel on siboot X's own TCP stack, and siboot X
+keeps it while it answers, as it does on Wi-Fi; JIT asks RSD for debugserver through it once the disk
+image is on, instead of opening another. siboot X's own JIT for the apps it serves (iLoader X 1.6's)
+opens a second tunnel: in Mobile Data Mode that one has Airplane Mode turned on first too. A task that
+ends in Airplane Mode says it can go off. A refused dial on mobile data no longer searches the other
+ports (the saved one, mDNS, then all of them, which took up to 90 seconds): it says to turn on
+Airplane Mode. The header says "On mobile data", and Settings has a Mobile Data Mode row.
+
+It needs a loopback that keeps running in Airplane Mode: Clash Mi with Loopback.yaml
+([how](#loopback-clash-mi)), or LocalDevVPN where it's still installed. WireGuard stops there, so
+through WireGuard it isn't offered (since 2.8.0): on mobile data alone, siboot X says to join Wi-Fi.
+
+What it doesn't cover: pairing (siboot X shows itself to Settings at the Wi-Fi address, so pairing
+needs Wi-Fi once, and says so), a tool's list read as its page opens (skipped on mobile data alone
+until you tap), and `sibootx refresh` or `sibootx openjit` with no siboot X running (no page to answer
+on: they say to join Wi-Fi). Every step is logged under "Mobile Data Mode:". Like SideInstaller's, it
+hasn't been tried feature by feature on an iPhone yet: whether a kept tunnel lasts through a sign-in
+with a code, and whether `pdp_ip`'s IPv6 addresses linger in Airplane Mode, are unknowns.
+
+## What's new in 2.6.1
+
+[siboot 2.1.1](https://github.com/FrizzleM/siboot/commit/585b32a)'s fixes (SideInstaller 2.4.2's, for
+what siboot shares), as in siboot X 1.5.1 for iSH:
+
+- **SideStore's certificate from SideStore builds on AltSign** (SideInstaller #130): they write
+  ALTCertificate.p12 with the empty password, whatever password they send, and siboot X refused it as
+  "Wrong password". It now tries the password sent, then the empty one, then this Apple ID's certificate
+  IDs (machine ID and serial number), and only then says "SideStore's certificate didn't open". The
+  passwords never reach the log. SideStore 0.6.4's unencrypted .p12 and OpenSSL 1.x's (Triple DES, RC2)
+  already opened.
+- **JIT's developer disk image falls back to jsDelivr** (SideInstaller #179: GitHub answered HTTP 504):
+  each file comes from doronz88/DeveloperDiskImage on raw.githubusercontent.com, else from
+  `cdn.jsdelivr.net/gh/doronz88/DeveloperDiskImage@main`; the log says when jsDelivr gave it, and a
+  failure names each host's answer.
+- My Apps' link to the refresh shortcut (the third of 2.1.1's changes) came with 1.5.0 / 2.6.0.
+
+## What's new in 2.6.0
+
+BariStore 1.3.4's changes, in siboot X's page:
+
+- **My Apps › App IDs.** A second tab beside My apps lists your team's App IDs, soonest to expire first:
+  each named after the app that holds it (an extension shows its name under it), "Not on this iPhone"
+  when no app holds it any more, the day it frees up, and how many of the 10 a free Apple ID has left
+  this week. Reload and Capabilities are under it.
+- **Use main profile** (Install options and Settings › Install options, on by default): the extensions
+  are signed with the app's App ID and profile, so an app takes one App ID. Turned off, each extension
+  gets an App ID and a profile of its own. If iOS refuses an app for its extensions' signing, siboot X
+  asks: an App ID for each extension, install without extensions, or cancel; the choice is kept for
+  the app's refreshes and updates. Increased Memory Limit is now asked for the app only, never for its
+  extensions.
+- **Too few App IDs** says how many the app needs and how many are left, and that Use main profile
+  needs only one. A custom App ID is registered under its identifier ("XC com example app"), not the
+  app's name.
+- **Sources:** the same source under another address (http/https, www., a trailing slash, GitHub's
+  raw, blob and refs/heads forms, or one identifier) is one source: adding it again says "You have this
+  source already".
+- **Older .p12 files open:** SHA-1 with Triple DES or RC2, as Keychain Access, OpenSSL 1.x and
+  certificate sellers write them, and PBES2 with Triple DES; no password, too. A wrong password says so.
+- **Wi-Fi on any `en` interface,** not only en0 (an iPhone14,5 had its Wi-Fi on en2).
+- **Settings › Help:** Report a problem and Request or suggestion open a new GitHub issue on siboot X's
+  repository, with the log if you want it; your Apple ID, names and the iPhone's name are left out.
+- "Uploading" is now "Sending".
+- **My Apps links the refresh shortcut** under the app count (siboot's latest change): "You can automate
+  the refresh with a shortcut" opens Settings › Shortcuts, where `sibootx refresh` is (siboot's own
+  shortcut runs `siboot refresh`, which siboot X doesn't have).
+- About › Thanks to: BariStore is "The a-Shell and rootshell engine" in both versions.
+
+## How it runs in a-Shell
+
+a-Shell runs WebAssembly (`wasm`, `wasm3`, `wasmkit`) with no sockets, so the
+rootshell build's `sibootx.wasm` can't run there; of a-Shell's runtimes only
+Python and Node have BSD sockets. So this is siboot X in Python, on BariStore's
+engine for a-Shell, which BariStore ported from the same Rust core siboot X's
+rootshell build runs on ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md),
+MIT): HTTP (`http.py`), the pairing host and its announcement
+(`sibootx/pairing`), the tunnel, TCP stack and device services, JIT included
+(`sibootx/device`), Apple sign-in and the developer portal (`sibootx/apple`),
+and code signing (`sibootx/sign`). siboot X's own are the rootshell build's Rust
+written again in Python: the app (`app.py`: its state, the install's steps,
+the tools), what iLoader X does for each app (`catalog.py` downloads,
+`install.py` signs, `handoff.py` hands over), sources (`sources.py`), the page
+(`web.py`, `web.html`, iLoader X's art in `sibootx/assets`), the update
+(`update.py`) and the commands (`main.py`, `command.py`). It needs nothing but
+Python's standard library and `cryptography`, both of which a-Shell ships
+(`cryptography` 3.4.8, built without Rust: only what that version has is
+used).
+
+What siboot X relies on in a-Shell, as BariStore found it (in a-Shell's source,
+and on its owner's iPhone):
+
+- `sh` without `-c` is dash, so the piped install line runs; it has no `exit`
+  or `cd` (they'd act on the window) and no `python3 -c`. `$HOME` can't be
+  written; Documents can. A file in Documents/bin that starts with
+  `#!/usr/bin/env python3` is a command.
+- Python runs a-Shell's commands through `subprocess`: `internalbrowser` (the
+  window's own browser, where the page lives), `openurl`, `pbcopy`, `ifconfig`.
+- a-Shell runs in the background only while it plays media: a Picture in
+  Picture of a canvas, requested on the paused video before it plays, inside
+  the tap (a-Shell's browser would play it full screen otherwise).
+- iOS takes a suspended app's sockets: siboot X asks its own address every 3 s
+  and makes the listener again when it stops answering. Pairing makes its
+  sockets again after a suspension, and when they stop working.
+- a-Shell mini is built from the same Swift: `TERM_PROGRAM=a-Shell`, the
+  same commands and browser, and Python with `cryptography` (it lacks only
+  Pillow, which siboot X doesn't use). siboot X names the app as the iPhone does
+  (`APPNAME`, `ashell.app_name()`), in Files, Local Network and its texts.
+- Pasted anywhere but a-Shell or a-Shell mini, the install line installs
+  nothing and says where siboot X runs, with iSH's line too.
+- `shutil.rmtree` hung the whole program in a-Shell: siboot X deletes files one
+  by one.
+
+### Pairing in a-Shell
+
+iOS 27 lists a host under Settings › Privacy & Security › Developer Mode ›
+"Pair with …" when it advertises `_remotepairing-pairable-host._tcp`, and then
+dials it to pair. a-Shell has no multicast entitlement and declares no Bonjour
+services, so the rootshell build's multicast announcement is refused. What gets
+through, as BariStore found on an iPhone 14 with iOS 27.2.1: the same
+announcement sent as unicast datagrams to port 5353 of this iPhone's own Wi-Fi
+address, of the Wi-Fi subnet's broadcast address and of its IPv6 addresses.
+mDNSResponder takes them while it has a question open, which Settings'
+Developer Mode page has, so siboot X sends them every second while it waits,
+with a new host identity for each pairing, and withdraws them afterwards. The
+code is made when Settings asks for it and shown on the page and in the
+Picture in Picture (a-Shell can't post a notification); a mistyped code means
+a new one at the next try, three tries in all.
+
+Closing the Picture in Picture lets iOS stop a-Shell, and Settings then has
+nothing to show: "Pair with siboot X" doesn't appear, or a tap on it goes
+nowhere. Back in a-Shell, siboot X announces itself again from new sockets (iOS
+takes a stopped app's), and the pairing popup says how long a-Shell was
+stopped, with the Picture in Picture's button. It also lists what to check when
+the entry doesn't show: Developer Mode's page opened again, Wi-Fi, a-Shell's
+Local Network access, and a restart.
+
+### Where GitHub is blocked
+
+iOS runs one VPN at a time, and from the first step on it has to be
+Loopback. Where GitHub is blocked (mainland China, Iran), it's reached only
+through another VPN. So while Loopback isn't on yet, Install gets the app
+first, over whatever VPN is on, then asks to turn on Loopback. siboot X keeps
+each download: when GitHub can't be reached, it installs the copy it kept. A
+custom IPA from Files needs no download at all, and the install line itself
+falls back to jsDelivr. So does JIT's developer disk image, which comes from
+doronz88/DeveloperDiskImage on raw.githubusercontent.com (SideInstaller #179:
+GitHub answered HTTP 504).
+
+## Building
+
+```sh
+python3 ashell/build.py
+```
+
+writes `bin/sibootx.zip` (the same bytes from the same files) and puts its
+SHA-256 and version into `install.sh`. The version is `VERSION` in
+`sibootx/__init__.py`.
+
+Pushing main publishes it: `install.sh` and `bin/sibootx.zip` are read from it
+(`BRANCH`), by the install line and by `sibootx update`. raw.githubusercontent.com
+caches each file for about 5 minutes and jsDelivr for 12 hours, so after a
+push, purge both on jsDelivr
+(`https://purge.jsdelivr.net/gh/iamgasgass/sibootX@main/ashell/install.sh` and
+`…/ashell/bin/sibootx.zip`). A copy that doesn't match install.sh's SHA-256 is
+passed over for the next host.
+
+## Tests
+
+```sh
+cd ashell
+for t in tests/test_*.py; do python3 -I "$t"; done
+```
+
+They want Python 3.13 or later (the stand-in iPhone's TLS-PSK uses `ssl`'s PSK
+callbacks; the rest also runs on 3.12), `cryptography` (a-Shell's 3.4.8 is
+what they're run with), and OpenSSL 3 and `dash` on the PATH. With these three
+set, the Python is checked against Rust, else those tests skip:
+
+```sh
+# SRP, SipHash and OPACK against the rootshell build's own code
+mkdir -p tests/peers/oracle/main-src
+for f in srp.rs siphash.rs pairing/opack.rs; do cp ../rootshell/src/$f tests/peers/oracle/main-src/; done
+(cd tests/peers/oracle && cargo build --release)    # ORACLE=tests/peers/oracle/target/release/oracle
+(cd tests/peers/smolpeer && cargo build --release)  # SMOLPEER=…/smolpeer: the TCP stack against smoltcp
+(cd tests/peers/wgpeer && cargo build --release)    # WGPEER=…/wgpeer: the WireGuard server against boringtun
+(cd ../rootshell && cargo build)                    # SIBOOTX_RUST=../rootshell/target/debug/siboot: signatures
+```
+
+`SIBOOTX_HOME` moves Documents/.sibootx, and `SIBOOTX_DEVICE=host:port` points
+siboot X at a stand-in iPhone (it passes the Wi-Fi and Loopback check, and
+siboot X starts no WireGuard server).
+siboot X runs from its source too, its page at the address it prints:
+
+```sh
+cd ashell && python3 -c "import sys; sys.path.insert(0, '.'); from sibootx import launcher; sys.exit(launcher.run([]))"
+```
+
+## What's been tested
+
+- **siboot X 2.9.0** (13 December 2026): JIT for an app inside LiveContainer. LiveContainer's
+  container in memory, as house_arrest vends it: its apps listed by name with the identifier LiveContainer
+  gives them (its own one where it renames an app), hidden and locked apps and folders that aren't apps
+  left out; an app found in any case, read anew when its folder moved; a data container made once for an
+  app never run (its LCContainerInfo.plist and LCDataUUID), a first one made the default. Enable JIT
+  asks to launch LiveContainer with `-selected` and the app's folder, with Universal, the script picked for
+  `lc:` and the app, or the command's; the launch request carries those arguments. `sibootx openjit lc`:
+  its usage, wrong scripts refused, the name as last read. The page in Chromium at 390 px: Tools › JIT ›
+  In LiveContainer sends `lc_apps`, Enable JIT `jit` with `lc`, the script pick `lc:`; Settings ›
+  Shortcuts lists the command; no errors. 237 tests, all passing (11 skipped). Not yet run on an iPhone.
+- **siboot X 2.8.4** (12 December 2026): the refresh shortcuts' new links, each read from iCloud: the
+  loopback on, a-Shell's Execute Command `sibootx refresh` with keepGoing and the window closed (as
+  siboot's), Show Alert "sibootx" with its output, the loopback off. Checked in Chromium: links and
+  buttons send open_url with the new addresses, no errors. 229 tests, all passing (11 skipped).
+- **siboot X 2.8.3** (12 December 2026): the two refresh shortcuts' new links, each read from iCloud:
+  Start VPN Service on (Clash Mi) or LocalDevVPN connect, a-Shell's Execute Command `sibootx refresh`, Show
+  Alert "sibootx" with that command's output, then off. Checked in Chromium: My Apps' links and Settings'
+  buttons send open_url with the new addresses, no errors. 229 tests, all passing (11 skipped).
+- **siboot X 2.8.2** (12 December 2026): the Clash Mi refresh shortcut, read from iCloud (Clash Mi's
+  Start VPN Service on, a-Shell mini's Execute Command `sibootx refresh`, Show Alert, Start VPN Service
+  off), linked first. Checked in Chromium: My Apps' two links and Settings' two buttons each send
+  open_url with their shortcut's address, no errors. 229 tests, all passing (11 skipped).
+- **siboot X 2.8.1** (12 December 2026): the refresh shortcut linked as in siboot. The shortcut read
+  from iCloud: siboot's own (`c4c9b41…`) with `sibootx refresh` and the alert titled "sibootx", its
+  four actions as listed above. The page checked in Chromium: the link under My Apps' count and Settings'
+  **Get the refresh shortcut** each ask siboot X to open that address (`open_url`, which takes https
+  links), no errors. 229 tests, all passing (11 skipped: the Rust oracles, smolpeer, and what needs
+  hosts this machine can't reach).
+- **siboot X 2.8.0** (10 December 2026), siboot 2.3.0 merged (`899a486`): Loopback through WireGuard
+  ([how](#loopback-wireguard)). 235 tests, all passing (5 skipped: the Rust oracles and smolpeer, not
+  built here), among them siboot 2.3.0's: the WireGuard server against boringtun (Cloudflare's
+  WireGuard, what em_proxy runs on; `tests/peers/wgpeer`) playing the WireGuard app with
+  SideStore.conf's keys: packets back swapped, 3,000 of 1,420 bytes whole, IPv6 dropped, the tunnel
+  back at once after siboot X or the app started again, or after the socket was taken; the port
+  another app holds; the loopback told apart by the tunnel's address; Turn on Loopback through an
+  install, cancelled and answered; and Mobile Data Mode not offered through WireGuard. Run from its
+  source, siboot X held 127.0.0.1:51820, its page showed Turn on Loopback in a browser, and Save
+  Loopback.conf wrote the same file as iLoader X's site. Since confirmed on an iPhone with WireGuard,
+  on Wi-Fi (no Mobile Data Mode, WireGuard's limits).
+
+- **siboot X 2.7.0** (9 December 2026), siboot 2.2.0 merged (`c4c475c`): Mobile Data Mode (beta)
+  ([how](#mobile-data-mode-beta)). 217 tests, all passing (5 skipped: the Rust oracles and
+  smolpeer, not built here), among them siboot 2.2.0's: a stand-in network (ifconfig's text for Wi-Fi,
+  mobile data and Airplane Mode) and iPhone through whole installs and tasks and their popups,
+  declining, the kept tunnel, the page's own loads, `sibootx refresh` without the page, pairing on
+  mobile data, a dial refused as mobile data came back, and RSD asked again through the kept tunnel;
+  and siboot X's own: Wi-Fi at en2 with mobile data on, the served app's own tunnel through Airplane
+  Mode, and the refused dial with siboot X's port search. The page was clicked through in a browser
+  (the offer, Airplane Mode on, connecting, the note). Since confirmed on an iPhone with Clash Mi.
+
+- **siboot X 2.6.1 on an iPhone in a-Shell** (iOS 27, Wi-Fi, LocalDevVPN; owner, December 2026):
+  **works**. The install line opens siboot X in a-Shell's browser, "Pair with siboot X" shows in
+  Settings › Developer Mode and pairs, and installing (sideloading) through the page works, with its
+  tools. This is the build the install line carries, and the recommended way to run siboot X.
+
+- **siboot X 2.6.1** (7 December 2026), siboot 2.1.1 merged (`585b32a`): 206 tests, all passing (5
+  skipped: the Rust oracles and smolpeer, not built here), among them siboot 2.1.1's p12 fixtures
+  (AltSign's, OpenSSL 1.x's Triple DES and RC2, SideStore 0.6.4's unencrypted one), SideStore's
+  certificate opened with the empty password and with another certificate's ID, and a stand-in
+  GitHub answering 504 with jsDelivr giving the disk image. Then run on an iPhone: works (above).
+- **siboot X 2.6.0** (5 December 2026): BariStore 1.3.4's changes (the same as iSH 1.5.0). Off an
+  iPhone: 195 tests, all passing, among them the older .p12 encryptions written by OpenSSL, RC2's
+  vectors, Wi-Fi on en2, sources under several addresses, the main profile refused
+  and its two ways out, and the GitHub issue. Not yet run on an iPhone.
+
+- **siboot X 2.5.1** (5 December 2026): JIT for LiveContainer's apps.
+  LiveContainer 3.8 first makes the legacy call with nothing to prepare;
+  2.5.0 let go there. Universal now answers it with an error, as iLoader X
+  does, and stays attached; a legacy app's real request still gets its
+  region. SIGSTOP and SIGINT resumed, registers read when a stop lacks them,
+  one heartbeat per tunnel. Off an iPhone: 182 tests, all passing (5
+  skipped). Not yet run on an iPhone.
+
+- **siboot X 2.5.0** (5 December 2026), iLoader X 1.6's JIT: Auto picks
+  Universal for an app no list names on an iPhone with TXM (Legacy when its
+  code asks only for that), LiveContainer known by name too; "Attach only"
+  no longer a choice (without TXM every app is attached and let go, and the
+  page says so); LiveContainer's relaunches (exit status 45) followed over a
+  spare debugserver connection, and its multitask windows served; the attach
+  reads past what the app prints and tries an error again once. Off an
+  iPhone: 181 tests, all passing (5 skipped without the Rust peers), among
+  them the O packets read past, the attach retried, a relaunch followed and
+  the multitask rules. Not yet run on an iPhone.
+
+- **siboot X 2.4.0** (4 December 2026), siboot 2.1.0 merged (`8ef2e21`):
+  `sibootx refresh <bundle ID>` and `refresh` typed in siboot X's window;
+  pairing that makes its sockets again after iOS stopped a-Shell (the Picture
+  in Picture closed), says so in its popup, and lists what to check when
+  "Pair with siboot X" doesn't show; an IPA's Apple Watch app and what macOS
+  added to it (`__MACOSX/`, `._` files: Nightflix's newest IPA) left out of
+  signing, with the enterprise certificate too. Off an iPhone, with Python
+  3.13 and `cryptography` 50: 177 tests, all passing (5 skipped without the Rust
+  peers), among them `sibootx refresh` with and without a siboot X running
+  and typed in its window, pairing announced again after a suspension, and
+  IPAs with a Watch app and AppleDouble files. Not yet run on an iPhone.
+
+- **siboot X 2.3.0** (3 December 2026), BariStore 1.3.3 (`c0b19f9`) merged:
+  the pairing service looked for (saved port, 49152, mDNS, every dynamic
+  port), JIT served as StikDebug serves it, one-App-ID enterprise apps side
+  by side. Off an iPhone, with Python 3.13 and `cryptography` 50: 169
+  tests, all passing (5 skipped without the Rust peers), among them
+  BariStore's device tests (the search, the heartbeat, the scripts) and its
+  icon and PNG tests. Not yet run on an iPhone.
+
+- **siboot X 2.2.0** (3 December 2026): the rest of BariStore 1.3.2 (switching
+  from another version, LiveContainer's certificate whenever, deleted apps
+  forgotten, siboot X in Updates). Off an iPhone, with Python 3.13 and
+  `cryptography` 50: 145 tests, all passing (5 skipped without the Rust
+  peers), among them a BariStore switch file taken over (wrong password,
+  not a switch file, a path outside a-Shell's folder refused) and its route
+  on the page's server. The page checked in a headless browser. Not yet run
+  on an iPhone.
+
+- **siboot X 2.1.0** (3 December 2026), BariStore 1.3.2's features (above).
+  Off an iPhone, with Python 3.13 and `cryptography` 50: 139 tests, all passing
+  (5 skipped without the Rust peers), among them the settings, the anisette
+  servers, the storage and Reset, `sibootx refresh` through a running siboot X,
+  the certificate import, install options and an app's own, updates following
+  their track, Install to LiveContainer and the enterprise certificate (an
+  install through all eight steps without the Apple ID, refreshes and Sign
+  again). The page checked in a headless browser. Not yet run on an iPhone.
+
+- **siboot X 2.0.1** (2 December 2026), siboot 2.0.1 merged (`057802a`):
+  a code Apple sends by text message or call signs in again (2.0.0's HTTP
+  client failed every such request with "'Headers' object is not iterable"),
+  a-Shell mini named as the iPhone names it, and the install line outside
+  a-Shell says where siboot X runs (iSH's line included). Off an iPhone, with
+  Python 3.13 and `cryptography` 50: 114 tests, all passing (5 skipped without
+  the Rust peers), among them BariStore's test of Apple's text-message and call
+  endpoints over the real client. Not yet run in a-Shell mini.
+
+- **siboot X 2.0.0** (1 December 2026), off an iPhone, with Python 3.13 and
+  `cryptography` 50: 109 tests, all passing (5 skipped without the Rust
+  peers), among them iLoader X recognized by its bundle id and handed its
+  pairing file and certificate (`handoff_certificate.p12`, its password beside
+  it and in its preferences) as iLoader X 1.4.0 reads them. The install line
+  installs `sibootx.zip` and the `sibootx` command; run from its source, the
+  page shows iLoader X first on the Install tab, in iLoader X's garnet design.
+  Not yet run on an iPhone.
+
+The entries below are siboot's, which siboot X is built from:
+
+- **2.1.0** (December 2026), from what people reported on Discord:
+  `siboot refresh` (and `refresh` typed in siboot's window) for a Shortcut, as
+  BariStore's `baristore refresh` does it; pairing that makes its sockets again
+  after iOS stopped a-Shell (the Picture in Picture closed), says so in its
+  popup, and lists what to check when "Pair with siboot" doesn't show; an
+  IPA's Apple Watch app and what macOS added to it (`__MACOSX/`, `._` files:
+  Nightflix's newest IPA) left out of signing. On a Mac with Python 3.15 and
+  `cryptography` 3.4.8 and 51: 121 tests pass, 5 skipped (the Rust oracles
+  and smolpeer, not built here). `Page.test_actions` failed in the whole run
+  on 2.0.1, its first install ending before the second asked; that install
+  now waits. Not yet run on an iPhone.
+- **2.0.1** (December 2026), BariStore 1.3.0 and 1.3.1's fixes for what siboot
+  shares: a code Apple sends by text message or call signs in (2.0.0's HTTP
+  client failed every such request with "'Headers' object is not iterable";
+  BariStore's test of Apple's endpoints over the real client now runs here
+  too, and failed on 2.0.0), a-Shell mini named as the iPhone names it, and
+  the install lines outside a-Shell. 113 tests pass on a Mac. Not yet run in
+  a-Shell mini.
+- **2.0.0** (December 2026), on a Mac, with Python 3.15 and 3.12 and
+  `cryptography` 3.4.8: 108 tests, none skipped. BariStore's engine tests:
+  sign-in against a scripted GrandSlam, the tunnel and TLS-PSK against a
+  stand-in iPhone and OpenSSL, JIT serving, the TCP stack against smoltcp,
+  code signing against OpenSSL and page for page against the rootshell
+  build's Rust signer, SRP, SipHash and OPACK against the rootshell build's
+  Rust, and a whole pairing: the announcement to a stand-in mDNSResponder, a
+  mock iPhone tapping it and typing the code. siboot X's: the rootshell build's
+  Rust tests, ported; each app signed with a stand-in developer portal
+  (SideStore's group and `ALTCertificate.p12`, AltStore's sealed pairing,
+  LiveContainer's SideStore inside, Madeira's Increased Memory Limit, a free
+  team out of App IDs); every hand-over written into a stand-in container;
+  downloads checked and kept; sources; the page's server (its key, Host and
+  Origin checks, uploads, actions); installs through all eight steps
+  (SideStore, the IPA got before Loopback where GitHub is blocked and a
+  download there that broke off, a custom IPA and its App ID question, Cancel
+  while a popup waits); My apps' refresh,
+  SideStore's certificate, the pairing written into apps; and the install line
+  piped into dash against a local server (a bad copy passed over, siboot X
+  started at its end and quit from its page), the command it leaves,
+  `sibootx update`, and siboot X run from that command, found again
+  from a second one, and quit. The page in a browser at iPhone size, on
+  siboot X's Python server: every tab, the install up to the pairing popup and
+  its Cancel; Tools › Pairing with a stand-in for the pairing (no
+  announcement): the code on the page and on the Picture in Picture's canvas,
+  its Show Picture in Picture button, Cancel; SideStore's certificate off
+  a-Shell; Settings, its log and Quit.
+- **On an iPhone** (the test line, 1 December 2026): the install line, after
+  its heredoc was taken out (a-Shell's `cat` read the terminal and the line
+  hung), and siboot X running after it.
+- **Not yet run in a-Shell on an iPhone** then (2.6.1 has been since: [above](#whats-been-tested)):
+  the install line opening siboot X,
+  `internalbrowser`,
+  `openurl`, the Picture in Picture during pairing, signing and installing,
+  the hand-overs, refreshes, JIT, and SideStore's certificate through Safari.
+  BariStore runs the same engine in a-Shell (the install line, its page in
+  a-Shell's browser, pairing with the Picture in Picture, sign-in, signing and
+  installing, a refresh from a Shortcut, seen working on its owner's iPhone);
+  the zip siboot X imports from is new to it.

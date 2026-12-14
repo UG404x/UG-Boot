@@ -1,0 +1,103 @@
+#!/bin/sh
+# UG Boot for a-Shell or a-Shell mini (App Store). Paste into either and press Return:
+#   curl -fsSL https://raw.githubusercontent.com/UG404x/UG-Boot/main/ashell/install.sh | sh
+# It installs UG Boot and opens it. BRANCH below is where it downloads from.
+#
+# Puts UG Boot (ashell/bin/ugboot.zip, checked against SHA256 below) in
+# Documents/.sibootx/app and the sibootx command in Documents/bin, where
+# a-Shell looks for commands. Run it again to update; `sibootx update` and
+# About › Check for updates do the same from sibootx.
+#
+# a-Shell's sh without -c is dash, so a piped script runs as it is. No exit
+# (it could close a-Shell's window), no cd (the terminal would stay where it
+# went), no python3 -c (a-Shell joins and splits a command's arguments
+# again). siboot X is started on the last line, once dash has read the whole
+# script: its input is this pipe's end then (or the terminal), and it needs
+# none (its page does everything). Where raw.githubusercontent.com is blocked,
+# the same file comes from jsDelivr; every copy is checked against SHA256 by
+# the Python below, before anything in it runs. SIBOOTX_NO_START=1 installs
+# without starting it.
+#
+# a-Shell and a-Shell mini name themselves in TERM_PROGRAM, as siboot X reads it
+# (sibootx/ashell.py). Pasted anywhere else (Open Minis, a computer), the line
+# installs nothing and says where siboot X runs (as BariStore 1.3.0's does).
+# NOTE: SHA256 below is stamped by ashell/build.py at build time; do not hand-edit.
+SHA256=06a5c6f0d35abb4fb56b5ecd95b42f1ce82fff5f9540f5d9bb43beca3fab4c5f
+VERSION=2.9.0
+BRANCH=main
+FILE=ashell/bin/ugboot.zip
+BASES="${SIBOOTX_BASE:-https://raw.githubusercontent.com/UG404x/UG-Boot/$BRANCH https://cdn.jsdelivr.net/gh/UG404x/UG-Boot@$BRANCH https://fastly.jsdelivr.net/gh/UG404x/UG-Boot@$BRANCH https://gcore.jsdelivr.net/gh/UG404x/UG-Boot@$BRANCH}"
+
+DOCS="$HOME/Documents"
+WORK="$DOCS/.sibootx/install"
+ok=1
+installed=0
+if [ "$TERM_PROGRAM" != "a-Shell" ]; then
+  echo "UG Boot runs in a-Shell or a-Shell mini, free on the"
+  echo "App Store. Open one of them and paste this line there:"
+  echo "  curl -fsSL https://raw.githubusercontent.com/UG404x/UG-Boot/main/ashell/install.sh | sh"
+  echo "On iSH, use this line instead:"
+  echo "  wget -qO- https://raw.githubusercontent.com/iamgasgass/sibootX/main/ish/install.sh | sh"
+  ok=0
+fi
+if [ "$ok" = 1 ]; then
+  rm -rf "$WORK"
+  if ! mkdir -p "$WORK" "$DOCS/bin" 2>/dev/null; then
+    echo "UG Boot can't write in $DOCS."
+    ok=0
+  fi
+fi
+if [ "$ok" = 1 ]; then
+  # check.py: the SHA-256 checked, then the build put in place (siboot X's
+  # modules an earlier run left loaded in a-Shell's Python let go first).
+  # Written with dash's own printf: a heredoc fed to cat, an a-Shell
+  # command, read the terminal instead, and the line hung (2026-12-01).
+  printf '%s\n' \
+    'import hashlib' \
+    'import sys' \
+    '' \
+    'path, want, done, base = sys.argv[1:5]' \
+    'host = base.split("://")[-1].split("/")[0]' \
+    'try:' \
+    '    with open(path, "rb") as f:' \
+    '        data = f.read()' \
+    'except OSError:' \
+    '    data = b""' \
+    'if not data:' \
+    '    print("No answer from %s; trying the next." % host)' \
+    'elif hashlib.sha256(data).hexdigest() != want:' \
+    '    print("The copy from %s is not the build this install line carries." % host)' \
+    'else:' \
+    '    for name in [m for m in sys.modules if m == "sibootx" or m.startswith("sibootx.")]:' \
+    '        del sys.modules[name]' \
+    '    sys.path.insert(0, path)' \
+    '    from sibootx import update' \
+    '    version = update.place(path, want)' \
+    '    with open(done, "w") as f:' \
+    '        f.write(version)' \
+    '    print("UG Boot %s is installed." % version)' \
+    > "$WORK/check.py"
+  echo "Downloading UG Boot $VERSION..."
+  # Each copy is checked, and the next host tried, by what check.py leaves
+  # (the done file), not by exit statuses.
+  for base in $BASES; do
+    if [ ! -f "$WORK/done" ]; then
+      rm -f "$WORK/ugboot.zip"
+      curl -fsSL --connect-timeout 20 -o "$WORK/ugboot.zip" "$base/$FILE"
+      python3 "$WORK/check.py" "$WORK/ugboot.zip" "$SHA256" "$WORK/done" "$base"
+    fi
+  done
+  if [ -f "$WORK/done" ]; then
+    installed=1
+    echo "Next time, just type sibootx (UG Boot)."
+    echo ""
+  else
+    echo "Couldn't download UG Boot. Check the internet"
+    echo "connection, wait a few minutes after an"
+    echo "update, and paste the line again."
+  fi
+  rm -rf "$WORK"
+fi
+if [ "$installed" = 1 ] && [ -z "$SIBOOTX_NO_START" ]; then
+  python3 "$DOCS/bin/sibootx"
+fi

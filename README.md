@@ -1,0 +1,390 @@
+<div align="center">
+
+<img src="ashell/sibootx/assets/SibootLogo.png" alt="UG Boot" width="120" />
+
+# UG Boot
+
+**UG Loader from a terminal. Sideload straight from your iPhone. No PC, no certificate.**
+
+[![Install](https://img.shields.io/badge/Install-UG%20Boot-AC1A32?style=for-the-badge)](#how-to-use-it)
+[![Version](https://img.shields.io/badge/a--Shell-2.9.0-AC1A32?style=for-the-badge)](ashell#whats-been-tested)
+[![Platform](https://img.shields.io/badge/platform-iOS%2027%2B-lightgrey?style=for-the-badge&logo=apple)](#requirements)
+[![Runs in](https://img.shields.io/badge/runs%20in-a--Shell-orange?style=for-the-badge)](https://apps.apple.com/app/id1473805438)
+[![Runs in](https://img.shields.io/badge/runs%20in-iSH-orange?style=for-the-badge)](https://apps.apple.com/app/id1436902243)
+[![Runs in](https://img.shields.io/badge/runs%20in-Node.js%20Lab-orange?style=for-the-badge)](https://apps.apple.com/app/id1550710789)
+
+</div>
+
+---
+
+**UG Boot** is a fork of **siboot X** ([iamgasgass/sibootX](https://github.com/iamgasgass/sibootX)), itself a fork of
+[siboot by FrizzleM](https://github.com/FrizzleM/siboot) that installs **[UG Loader](https://github.com/UG404x/UG-Loader)** (based on iLoader X). It is not the
+official siboot and is not affiliated with FrizzleM.
+
+> [!CAUTION]
+> **Only run UG Boot from its official source.**
+>
+> UG Boot asks for your Apple Account email and password. Anyone can fork this code, add a line that
+> uploads them to their own server, and pass it around under the same name with a different address in
+> its install line.
+>
+> - **Repository:** https://github.com/UG404x/UG-Boot
+> - **Install lines:** the ones [below](#how-to-use-it), which download from
+>   `raw.githubusercontent.com/UG404x/UG-Boot` (or jsDelivr's copy of it, `@UG404x/UG-Boot`)
+>
+> If the address in a line isn't `UG404x/UG-Boot`, it isn't UG Boot.
+
+---
+
+## What it is
+
+[iLoader X](https://github.com/iamgasgass/iLoaderX) installs SideStore and LiveContainer on an iPhone
+without a PC. But iLoader X is itself a sideloaded app, so something has to install it first. On
+iOS 27 that something can be siboot X.
+
+siboot X is one small program that runs in [a-Shell](https://apps.apple.com/app/id1473805438) or
+[a-Shell mini](https://apps.apple.com/app/id1543537943), free terminals on the App Store (or in
+[iSH](https://apps.apple.com/app/id1436902243) or [Node.js Lab](https://apps.apple.com/app/id1550710789)). It pairs the iPhone
+with itself, signs iLoader X with **your own Apple Account**, installs it onto the iPhone it's running
+on, and then **hands iLoader X what it needs**:
+
+- **the pairing file**, where iLoader X keeps it and marked imported, so iLoader X is paired from its
+  first launch;
+- **the certificate siboot X signed it with** (`handoff_certificate.p12`, its password beside it and in
+  iLoader X's preferences), which iLoader X imports as soon as you sign in with the same Apple Account.
+  Both then sign with one certificate, so on a free account neither revokes the other's.
+
+It isn't only a bootstrapper. siboot X opens as a page, in iLoader X's garnet design, with iLoader X's
+tools:
+
+- **Install** iLoader X, SideStore, LiveContainer + SideStore, Madeira, AltStore, or any IPA from Files
+  or a link, each signed and set up as iLoader X sets it up.
+- **My apps** shows what siboot X installed and how many days each has left, and refreshes them;
+  `sibootx refresh` does it from a Shortcut: in a-Shell or a-Shell mini, the recommended way, with
+  [this shortcut](https://www.icloud.com/shortcuts/0c3c4e84df0f4854b6ad93a4dfe4f29d) for Clash Mi (recommended) or [this one](https://www.icloud.com/shortcuts/8dab337838e64e14a9bddce7835cddb5) for LocalDevVPN
+  ([how](ashell#refreshing-from-shortcuts));
+  in iSH, with its Run Command ([how](ish#refreshing-from-shortcuts)).
+- **Tools:** the pairing file (export it, or hand it to iLoader X, SideStore, LiveContainer, StikDebug and
+  the rest), JIT (an app inside LiveContainer too, opened with JIT in one tap, or with
+  `sibootx openjit lc APP` from a Shortcut; [how](ashell/README.md#whats-new-in-290)), certificates, entitlements, every sideloaded app on the iPhone, and app sources, with
+  [iLoader X's source](https://iamgasgass.github.io/iLoaderX/iloaderx.json) built in.
+
+## Requirements
+
+- An iPhone or iPad on **iOS 27 or later**
+- Wi-Fi (once paired, mobile data works too in a-Shell, Node.js Lab and iSH, through Airplane Mode, with
+  Loopback in Clash Mi: [Mobile Data Mode, beta](ashell#mobile-data-mode-beta))
+- [a-Shell](https://apps.apple.com/app/id1473805438) or [a-Shell mini](https://apps.apple.com/app/id1543537943)
+  (or [iSH](https://apps.apple.com/app/id1436902243) / [Node.js Lab](https://apps.apple.com/app/id1550710789)) and,
+  for [Loopback](#loopback), [Clash Mi](https://apps.apple.com/app/id6744321968) or
+  [WireGuard](https://apps.apple.com/app/id1441195209), all free on the App Store
+  (LocalDevVPN, taken down from the App Store, still works where it's installed)
+- Your Apple Account (a free one works; it's never stored)
+
+## How to use it
+
+### In a-Shell or a-Shell mini (recommended)
+
+Pairing and installing are confirmed on an iPhone in a-Shell (siboot X 2.6.1, December 2026).
+
+1. **Turn on Developer Mode.** Settings › Privacy & Security › Developer Mode, then restart. Not
+   there yet? It appears once siboot X is waiting to pair, so turn it on then.
+2. **Turn on Loopback.** On Wi-Fi, in Clash Mi or WireGuard ([how](#loopback)). Clash Mi: on
+   [iLoader X's Loopback page](https://iamgasgass.github.io/iLoaderX/loopback.html#clashmi), tap **Add to Clash Mi**, then **Add**,
+   choose Loopback and connect. WireGuard: the first time, siboot X shows how (get WireGuard, **Save
+   Loopback.conf**, import it in WireGuard: +, Create from file or archive), and turn it on.
+3. **Run siboot X.** Paste this into [a-Shell](https://apps.apple.com/app/id1473805438) (or
+   [a-Shell mini](https://apps.apple.com/app/id1543537943), much smaller) and press Return:
+
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/iamgasgass/sibootX/main/ashell/install.sh | sh
+   ```
+
+   It installs siboot X and opens its page in a-Shell's browser. Tap **Allow** when a-Shell asks for
+   the local network.
+4. **Pair, the first time only.** Tap **Start pairing**: a Picture in Picture appears, which keeps
+   a-Shell running while you're in Settings and shows the code. Open **Settings › Privacy & Security ›
+   Developer Mode**, scroll to the bottom, tap **Pair with siboot X**, and enter your passcode and the
+   6-digit code. Then go back to a-Shell.
+
+Keep a-Shell open while siboot X works: iOS stops it in the background, unless a Picture in Picture
+keeps it running (pairing, and SideStore's certificate). Pasted anywhere else, the line installs
+nothing and says where siboot X runs. Details: [ashell/README.md](ashell#readme).
+
+### In iSH
+
+Pairing and installing are confirmed on an iPhone in iSH (siboot X 1.1.1, December 2026).
+
+1. **Turn on Developer Mode.** Settings › Privacy & Security › Developer Mode, then restart. Not
+   there yet? It appears once siboot X is waiting to pair, so turn it on then.
+2. **Turn on Loopback.** On Wi-Fi: **Connect** it in Clash Mi
+   ([Add to Clash Mi](https://iamgasgass.github.io/iLoaderX/loopback.html#clashmi)), or turn it on in
+   WireGuard (the first time, siboot X shows how: **Save Loopback.conf**, then import it in WireGuard).
+   Clash Mi works in iSH since siboot X 1.6.1.
+3. **Location for iSH: Always** (Settings › Privacy & Security › Location Services › iSH, or when iSH
+   asks). It keeps siboot X running while you're in Safari and Settings; the location is never kept or
+   sent.
+4. **Run siboot X.** Paste this into iSH and press Return:
+
+   ```sh
+   wget -qO- https://raw.githubusercontent.com/iamgasgass/sibootX/main/ish/install.sh | sh
+   ```
+
+   Press Return at the checklist, tap **Allow** when iSH asks for the local network, then tap **Tap
+   here to open siboot X**: its page opens in Safari.
+5. **Pair, the first time only.** Tap **Start pairing**, open **Settings › Privacy & Security ›
+   Developer Mode**, scroll to the bottom, tap **Pair with siboot X**, and enter your passcode and the
+   6-digit code siboot X shows. Then go back to Safari.
+
+siboot X announces "Pair with siboot X" by unicast and broadcast, as siboot 2.0.0 does in a-Shell
+(iSH has no multicast entitlement either). On a network where it doesn't show, **Import pairing
+file** on the same popup (from [LL Pair: Developer Mode](https://apps.apple.com/app/id6819981217),
+SideStore or StikDebug) still works. The full walkthrough is in [ish/README.md](ish#readme).
+
+### In Node.js Lab
+
+Confirmed working on an iPhone in [Node.js Lab](https://apps.apple.com/app/id1550710789) (siboot X 2.6.1-nodelab.4, December 2026).
+
+1. **Developer Mode** on, and **Loopback** on in Clash Mi or WireGuard, on Wi-Fi ([how](#loopback);
+   siboot X shows WireGuard's the first time).
+2. Save [`nodelab/bin/app.js`](nodelab/bin/app.js) in Node.js Lab's root folder (the Files app's On
+   My iPhone › Node.js Lab › root, its **Local** tab) and run it (▶). The first time, it downloads
+   siboot X (one file, `sibootx.js`, checked against its SHA-256 before it runs) and starts it. Tap
+   **Allow** when Node.js Lab asks for the local network.
+3. Tap Node.js Lab's browser (🌐): siboot X's page opens.
+
+Pairing is the same: **Start pairing**, then **Pair with siboot X** in Settings; a Picture in Picture
+keeps Node.js Lab running meanwhile. Later, run `app.js` again; About › **Check for updates** gets the
+newest build. It's the a-Shell version written again in JavaScript, with the same page and tools.
+Details: [nodelab/README.md](nodelab#readme).
+
+The iSH version (1.8.0), the a-Shell version (2.9.0) and the Node.js Lab version (2.9.0) all have BariStore 1.3.3's extras: themes (OLED black included), your own
+anisette servers, install options (extensions, Increased Memory Limit, your own icon, App ID,
+LiveContainer copies), an app's own options and Sign again, updates from sources, Install to
+LiveContainer, a certificate imported from Files, an enterprise certificate instead of the Apple ID,
+`sibootx refresh` for Shortcuts (not in Node.js Lab, which no Shortcut can run), storage, log checks
+and Reset, and switching from BariStore with its switch file
+([in iSH](ish/README.md#whats-new-in-120), [in a-Shell](ashell/README.md#what-comes-from-baristore-210-to-230)).
+All three also have BariStore 1.3.4's: **My Apps › App IDs** (each App ID with the app that holds it and the
+day it frees up), Use main profile with a choice when iOS refuses an app's extensions, one source under
+several addresses, older .p12 files, Wi-Fi on any interface, and Settings › Help to report a problem on GitHub
+([in iSH](ish/README.md#whats-new-in-150), [in a-Shell](ashell/README.md#whats-new-in-260)).
+
+The a-Shell version (2.7.0), the Node.js Lab version (2.7.0) and the iSH version (1.7.0) also have siboot
+2.2.0's **Mobile Data Mode (beta)**: on mobile data without Wi-Fi, iOS refuses the loopback's new connections, so siboot X
+offers to open its tunnel in Airplane Mode, has you turn Airplane Mode off again before the sign-in,
+downloads and signing, and keeps the tunnel ([how](ashell/README.md#mobile-data-mode-beta)). Pairing
+still needs Wi-Fi once. It needs a loopback that keeps running in Airplane Mode: **Clash Mi** with
+Loopback.yaml ([below](#loopback-in-clash-mi)), or LocalDevVPN where it's still installed. WireGuard
+stops there, so through WireGuard it isn't offered. In iSH it's the same, with one difference: iSH
+can't list interfaces, so siboot X tells Wi-Fi from mobile data by the address iOS sends from, and where
+that can't tell, it asks once the pairing port refused, with **This iPhone Is on Wi-Fi** as an answer
+([how](ish/README.md#mobile-data-mode-beta)). Confirmed working on an iPhone with Clash Mi in siboot X,
+in a-Shell, iSH and the Node.js Lab, as in iLoader X (December 2026).
+
+#### Loopback
+
+siboot X reaches the iPhone it runs on through a VPN that hands every connection for 10.7.0.1 back to
+it. LocalDevVPN did that until it was taken down from the App Store (December 2026). Now it's Loopback
+in **Clash Mi** or in **WireGuard**, as for iLoader X ([its Loopback page](https://iamgasgass.github.io/iLoaderX/loopback.html), in
+English and Italian):
+
+| | Clash Mi | WireGuard |
+|---|---|---|
+| Hands connections back | by itself, as LocalDevVPN did | through siboot X, while it runs |
+| Mobile Data Mode (beta) | yes: it keeps going in Airplane Mode | no: it stops in Airplane Mode |
+| a-Shell, a-Shell mini, Node.js Lab | yes | yes |
+| iSH | yes, since 1.6.1 | yes |
+
+#### Loopback in Clash Mi
+
+[Clash Mi](https://apps.apple.com/app/id6744321968) (mihomo) takes iLoader X's profile,
+[`Loopback.yaml`](https://iamgasgass.github.io/iLoaderX/Loopback.yaml): on the iPhone, open
+[iLoader X's Loopback page](https://iamgasgass.github.io/iLoaderX/loopback.html#clashmi) and tap **Add to Clash Mi**, then **Add**
+(or, in Clash Mi, **+** › **Add Profile Link** with `https://iamgasgass.github.io/iLoaderX/Loopback.yaml`). Choose **Loopback** and
+**Connect**. As LocalDevVPN did, only 10.7.x.x goes into it, with the default route left out, and
+mihomo's `loopback-address` hands every connection for 10.7.0.1 back to the iPhone: the rest of the
+internet goes on as without a VPN, and siboot X needn't stay open for it. siboot X checks Loopback with
+a TCP connection, which Clash Mi hands back: in a-Shell and Node.js Lab always, in iSH after the
+datagram it tries first, which Clash Mi doesn't hand back (since siboot X 1.6.1 for iSH,
+[how](ish/README.md#whats-new-in-161)). In a Shortcut, **Set VPN** connects **Clash
+Mi**. iOS connects one VPN at a time: Clash Mi or WireGuard's Loopback, not both.
+
+#### Loopback in WireGuard
+
+Since siboot 2.3.0, siboot X answers **WireGuard** itself, with siboot X itself as the WireGuard server at 127.0.0.1:51820 while it runs:
+in a-Shell (2.8.0), Node.js Lab (2.8.0) and iSH (1.6.0). **Save Loopback.conf** on siboot X's Turn on
+Loopback popup (or [iLoader X's site](https://iamgasgass.github.io/iLoaderX/loopback.html): the same
+file, which iLoader X 1.7.0 answers too), import it in WireGuard, and turn it on. While SideStore or
+iLoader X holds the port in the background, siboot X can't answer and says to close it
+([how it works](ashell/README.md#loopback-wireguard)). Confirmed working on an iPhone with WireGuard (December 2026), on Wi-Fi only: WireGuard's limits
+leave Mobile Data Mode out, so on mobile data use Clash Mi.
+
+### In rootshell (outdated)
+
+Only in rootshell **1.0.17 or earlier**: a current rootshell has WebAssembly turned off, so siboot X
+doesn't start there. Where an older one is still installed:
+
+1. **Developer Mode** on, and **LocalDevVPN** connected on Wi-Fi.
+2. In rootshell's **Settings › General**, turn on **Location Diary Mode** and **Terminal
+   Notifications**; in **Settings › Terminal**, **Open Links from Programs**. Tap **Allow** when it
+   asks for the local network.
+3. Paste this into rootshell and press Return:
+
+   ```sh
+   sh -c "$(curl -fsSL https://raw.githubusercontent.com/iamgasgass/sibootX/main/rootshell/install.sh)"
+   ```
+
+4. siboot X opens its page in Safari. **Start pairing**, then **Pair with siboot X** in Settings ›
+   Privacy & Security › Developer Mode, and enter the code.
+
+Details: [rootshell/README.md](rootshell#readme).
+
+### In Open Minis (discontinued)
+
+Apple removed Open Minis from the App Store. Where it's still installed (1.16 or later), with
+LocalDevVPN connected, in its Shell Terminal:
+
+```sh
+wget -qO- https://raw.githubusercontent.com/iamgasgass/sibootX/main/minis/install.sh | sh
+```
+
+It pairs, signs and installs iLoader X, and hands it the pairing and the certificate, as above.
+Details: [minis/README.md](minis#readme).
+
+### Then, in a-Shell, iSH, Node.js Lab and rootshell
+
+1. **Install iLoader X:** it's the first app on the Install tab. Tap **Install iLoader X**.
+2. **Sign in** with your Apple Account email, password and verification code. siboot X keeps the
+   sign-in Apple gives back, never the password.
+3. **Trust it** the first time in **Settings › General › VPN & Device Management**.
+4. **Open iLoader X** (the finished install has the button) and sign in with the **same** Apple Account:
+   it imports siboot X's certificate by itself and is already paired. Then install SideStore or
+   LiveContainer from iLoader X.
+
+A free account's apps last 7 days (**My apps** refreshes them); a paid team's last a year. Later, type
+`sibootx` in the terminal (in Node.js Lab, run `app.js`). `sibootx update` gets the newest build (in
+Node.js Lab, About › **Check for updates**).
+
+### Where GitHub is blocked
+
+The install lines (and Node.js Lab's `app.js`) fall back to jsDelivr when `raw.githubusercontent.com`
+doesn't answer, and siboot X
+keeps each download, so later installs work even when GitHub can't be reached. JIT's developer disk
+image falls back to jsDelivr's copy too (siboot 2.1.1).
+
+## What it installs
+
+| App | From | Handed over after the install |
+| --- | --- | --- |
+| **iLoader X** | [its latest GitHub release](https://github.com/iamgasgass/iLoaderX/releases/latest) (`iLoaderX.ipa`) | the pairing file and the signing certificate |
+| SideStore | GitHub, stable or nightly | the pairing file, anisette server and certificate, so it refreshes itself |
+| LiveContainer + SideStore | GitHub, stable or nightly | the same, plus LiveContainer's certificate link |
+| Madeira | its releases, or its newest build of main | the pairing file and signing account |
+| AltStore | apps.altstore.io, for this iOS | the pairing file |
+| Any IPA | Files or a link | as above, when it's one of these |
+
+## Compatibility
+
+| | Is it compatible? |
+| --- | --- |
+| iOS 27+ in a-Shell or a-Shell mini | ✅ Yes, recommended: pairing and installing confirmed on an iPhone ([`ashell/`](ashell#readme)) |
+| iOS 27+ in iSH | ✅ Yes: pairing and installing confirmed on an iPhone ([`ish/`](ish#readme)) |
+| iOS 27+ in Node.js Lab | ✅ Yes: confirmed on an iPhone ([`nodelab/`](nodelab#readme)) |
+| iOS 27+ in Open Minis 1.16+ | ⚠️ Discontinued (Open Minis left the App Store): still works where it is installed ([`minis/`](minis#readme)) |
+| iOS 27+ in a current rootshell | ❌ No: rootshell turned WebAssembly off ([`rootshell/`](rootshell#readme), discontinued) |
+| iOS 26 and older | ❌ No: use [iLoader X's other ways](https://iamgasgass.github.io/iLoaderX/install.html) |
+
+## Is siboot X safe?
+
+**Your Apple Account goes only to Apple.** The password is sent to Apple's sign-in and nowhere else, and
+is never saved. siboot X keeps only the sign-in token Apple gives back, and its log never holds an email,
+a password or a code.
+
+**No server, no analytics, no account.** There's nothing between your iPhone and Apple.
+
+**The page is yours alone.** It's served on the iPhone's loopback under a random 128-bit key, and checks
+every request's host and origin ([how](rootshell#how-the-page-is-kept-to-this-iphone-and-to-itself)).
+
+**Checked before it runs.** The install lines check `sibootx-i586`, `sibootx.zip`, `sibootx-aarch64` and `sibootx.wasm`
+against the SHA-256 they carry, and run nothing that doesn't match. In Node.js Lab, `app.js` and **Check
+for updates** check `sibootx.js` against the SHA-256 in `nodelab/bin/latest.json`, published beside it,
+and keep and run nothing that doesn't match.
+
+## Project layout
+
+| Path | What's in it |
+| :-- | :-- |
+| `ish/` | siboot X 1.8.0 for iSH: the Rust source in `rootshell/` built as a 32-bit x86 Linux program (`bin/sibootx-i586`), and its `install.sh` |
+| `ashell/` | siboot X 2.9.0 for a-Shell and a-Shell mini (recommended): a Python package (`sibootx/`), built into `bin/sibootx.zip` by `build.py`, its page, tests and `install.sh` |
+| `nodelab/` | siboot X 2.9.0 for Node.js Lab: the a-Shell version written again in JavaScript (`src/`), built into one file, `bin/sibootx.js` (its SHA-256 in `bin/latest.json`), by `build.js`, its page, tests, and `bin/app.js`, the file kept in Node.js Lab that downloads and starts it |
+| `rootshell/` | siboot X's Rust source (the iSH build's too); for rootshell a WebAssembly program (`bin/sibootx.wasm`), discontinued there |
+| `minis/` | siboot X 0.23.0 for Open Minis (discontinued): its own Rust program on SideInstaller's vendored idevice and isideload, built for aarch64 Linux (`bin/sibootx-aarch64`), and its `install.sh` |
+
+Pushing `main` publishes siboot X: the install lines and `sibootx update` read each folder's
+`install.sh` and its build in `bin/` straight from it, and Node.js Lab's `app.js` and Check for updates
+read `nodelab/bin/latest.json` and `nodelab/bin/sibootx.js`.
+
+### Building
+
+siboot X for iSH (and rootshell), from `rootshell/`:
+
+```sh
+rustup target add i586-unknown-linux-musl wasm32-wasip1
+cargo build --release --target i586-unknown-linux-musl --no-default-features --features ish
+cp target/i586-unknown-linux-musl/release/sibootx ../ish/bin/sibootx-i586
+cargo build --release --target wasm32-wasip1
+cp target/wasm32-wasip1/release/sibootx.wasm bin/
+sha256sum ../ish/bin/sibootx-i586 bin/sibootx.wasm   # into the install.sh files (and ish's SIZE)
+cargo test --no-default-features --features ish && cargo test
+```
+
+siboot X for a-Shell:
+
+```sh
+python3 ashell/build.py          # ashell/bin/sibootx.zip, its SHA-256 into ashell/install.sh
+cd ashell && for t in tests/test_*.py; do python3 -I "$t"; done
+```
+
+siboot X for Node.js Lab:
+
+```sh
+cd nodelab && node build.js && node --test test/*.test.js   # nodelab/bin/sibootx.js and its SHA-256 into bin/latest.json
+```
+
+The WireGuard server's tests against boringtun, in all three, need the test peer built once
+(`WGPEER` set to it; without it they skip):
+
+```sh
+(cd ashell/tests/peers/wgpeer && cargo build --release)
+export WGPEER=$PWD/ashell/tests/peers/wgpeer/target/release/wgpeer
+```
+
+siboot X for Open Minis, from `minis/` (it builds on [SideInstaller](https://github.com/FrizzleM/SideInstaller)'s vendored crates at `58c5ea5`, cloned beside `minis/` first: [minis/README.md](minis#building)):
+
+```sh
+rustup target add aarch64-unknown-linux-musl
+RUSTFLAGS="-C target-feature=+crt-static -C relocation-model=static" \
+  cargo zigbuild --release --locked --target aarch64-unknown-linux-musl   # or cargo build on aarch64 Linux
+cp target/aarch64-unknown-linux-musl/release/sibootx bin/sibootx-aarch64   # its SHA-256 and SIZE into install.sh
+cargo test --locked
+```
+
+## Thanks
+
+- [siboot](https://github.com/FrizzleM/siboot) by FrizzleM: what siboot X is a fork of (MIT)
+- [iLoader X](https://github.com/iamgasgass/iLoaderX), and [SideInstaller](https://github.com/FrizzleM/SideInstaller)
+  by FrizzleM, which iLoader X is a fork of
+- [BariStore](https://github.com/barismd/BariStore): the a-Shell, Node.js Lab and rootshell engine and the iSH, a-Shell and Node.js Lab versions' extras (MIT,
+  [notices](ashell/THIRD_PARTY_NOTICES.md))
+- [idevice](https://github.com/jkcoxson/idevice): device protocols (MIT)
+- [StikDebug](https://github.com/StephenDev0/StikDebug): JIT
+- SideStore, LiveContainer, AltStore and Madeira: the apps siboot X installs
+- [iSH](https://github.com/ish-app/ish), [a-Shell](https://github.com/holzschu/a-shell) and
+  [Node.js Lab](https://apps.apple.com/app/id1550710789): where siboot X runs
+
+<div align="center">
+
+**by [iamgasgass](https://github.com/iamgasgass)**
+
+</div>
